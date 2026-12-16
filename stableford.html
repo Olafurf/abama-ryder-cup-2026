@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Punktakeppni</title>
+<style>
+:root { --accent:#0a7d4f; --fg:#1d1d1f; --muted:#6e6e73; --bg:#f5f5f7; --panel:#fff; --line:#e3e3e8; }
+@media (prefers-color-scheme: dark) { :root { --fg:#f2f2f2; --muted:#a1a1a6; --bg:#111214; --panel:#1c1d20; --line:#2e2f33; --accent:#3cc48a; } }
+* { box-sizing: border-box; }
+body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--fg); }
+.wrap { max-width: 920px; margin: 0 auto; padding: 24px 16px 48px; display:flex; flex-direction:column; gap:20px; }
+h1 { font-family: Georgia, serif; font-weight:400; font-size: 30px; margin:0; }
+.sub { color:var(--muted); margin:6px 0 0; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:20px; }
+h2 { font-size:18px; margin:0 0 12px; font-weight:600; }
+.kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+.kpi .v { font-family: Georgia, serif; font-size:34px; line-height:1.1; font-variant-numeric:tabular-nums; }
+.kpi .l { color:var(--muted); font-size:13px; }
+.note { color:var(--muted); font-size:13px; margin:8px 0 0; }
+.tw { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; font-size:14px; }
+th { text-align:left; color:var(--muted); font-weight:600; font-size:12px; padding:6px 8px; border-bottom:1px solid var(--line); white-space:nowrap; }
+td { padding:8px; border-bottom:1px solid var(--line); vertical-align:top; }
+.num { text-align:right; }
+tr.row { cursor:pointer; } tr.row:hover td { background:rgba(127,127,127,.06); }
+tr.lead td { font-weight:600; }
+.tot { font-weight:700; color:var(--accent); }
+.chev { color: var(--muted); font-size: 12px; }
+.sc-wrap { --sc-line: var(--line); --sc-muted: var(--muted); --sc-tot: rgba(127,127,127,.08); }
+.sc-cell { padding: 4px 0 12px; background: transparent; }
+.sc-ptsrow td { color: var(--muted); font-size: 12px; }
+.sc-player tr.sc-head td { color:#fff; }
+footer { color:var(--muted); font-size:12px; text-align:center; }
+</style>
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="scorecard.css">
+</head>
+<body>
+<nav class="topnav" id="topnav"></nav>
+<div class="wrap">
+  <header>
+    <h1>Punktakeppni</h1>
+    <p class="sub" id="lead">Hleð…</p>
+  </header>
+  <section class="card"><div class="kpis" id="kpis"></div><p class="note" id="format"></p></section>
+  <section class="card">
+    <h2>Staða</h2>
+    <div class="tw"><table>
+      <thead id="head"></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <p class="note">Smelltu á leikmann til að sjá skorkortin hans. Jöfn stig deila sæti. „–“ merkir holu án skors (0 punktar).</p>
+  </section>
+  <footer>Gögn úr Golf GameBook</footer>
+</div>
+<script src="nav.js"></script>
+<script>
+const MOT = new URLSearchParams(location.search).get('mot') || 'abama-invitational-2026';
+fetch('motarodir.json').then((r) => r.json()).then((list) => rcNav(list, MOT)).catch(() => {});
+fetch(`mot/${encodeURIComponent(MOT)}/data.json`).then((r) => r.json()).then(render).catch(() => { document.getElementById('lead').textContent = 'Ekki tókst að sækja gögnin.'; });
+
+const mk = (tag, txt, cls) => { const e = document.createElement(tag); if (txt != null) e.textContent = txt; if (cls) e.className = cls; return e; };
+
+function render(D) {
+  document.querySelector('h1').textContent = D.title; document.title = D.title;
+  const PAR = D.course.par, SI = D.course.si;
+  const st = (h, i) => Math.floor(h / 18) + (SI[i] <= h % 18 ? 1 : 0);
+  const hp = (h, i, x) => (x == null ? 0 : Math.max(0, 2 + PAR[i] + st(h, i) - x));
+  const rounds = [...D.rounds].sort((a, b) => a.n - b.n);
+  const P = D.players.map((p) => {
+    const rs = rounds.map((r) => { const c = r.cards.find((c) => c.pid === p.id); if (!c) return null;
+      const per = c.scores.map((x, i) => hp(c.hcp, i, x));
+      return { n: r.n, label: r.label, hcp: c.hcp, scores: c.scores, per, pts: per.reduce((a, b) => a + b, 0), gross: c.scores.some((x) => x == null) ? null : c.scores.reduce((a, b) => a + b, 0) }; });
+    const played = rs.filter(Boolean);
+    return { ...p, rs, played, total: played.reduce((a, r) => a + r.pts, 0), hcp: played.length ? played[played.length - 1].hcp : null };
+  }).filter((p) => p.played.length);
+  P.sort((a, b) => b.total - a.total || a.hcp - b.hcp);
+  P.forEach((p, i) => { p.rank = i && P[i - 1].total === p.total ? P[i - 1].rank : i + 1; });
+
+  const last = rounds[rounds.length - 1];
+  document.getElementById('lead').textContent = `${D.place} · ${D.dates} · ${rounds.length} ${rounds.length === 1 ? 'hringur' : 'hringir'} leiknir`;
+  document.getElementById('format').textContent = D.format || '';
+  const best = Math.max(...P.flatMap((p) => p.played.map((r) => r.pts)));
+  const bestBy = P.flatMap((p) => p.played.filter((r) => r.pts === best).map((r) => `${p.name.split(' ')[0]} (${r.label})`));
+  const kp = document.getElementById('kpis');
+  for (const [v, l] of [[P[0].name, `Efstur með ${P[0].total} punkta`], [String(best), 'Besti hringur: ' + bestBy.join(', ')], [String(rounds.length), 'Hringir leiknir'], [String(P.length), 'Leikmenn']]) {
+    const d = mk('div', null, 'kpi'); d.append(mk('div', v, 'v'), mk('div', l, 'l')); kp.append(d);
+  }
+
+  const hr = mk('tr'); for (const [t, n] of [['Sæti'], ['Leikmaður'], ['Forgj.', 1], ...rounds.map((r) => ['H' + r.n, 1]), ['Alls', 1], ['Högg', 1]]) hr.append(mk('th', t, n ? 'num' : ''));
+  document.getElementById('head').append(hr);
+  const tb = document.getElementById('rows'); const ncol = 5 + rounds.length; const open = new Set();
+  const draw = () => {
+    tb.replaceChildren();
+    for (const p of P) {
+      const tr = mk('tr', null, 'row' + (p.rank === 1 ? ' lead' : ''));
+      const nm = mk('td'); nm.append(mk('span', (open.has(p.id) ? '▾ ' : '▸ '), 'chev'), document.createTextNode(p.name));
+      const gross = p.played.every((r) => r.gross != null) ? p.played.reduce((a, r) => a + r.gross, 0) : '–';
+      tr.append(mk('td', p.rank + '.'), nm, mk('td', p.hcp, 'num'), ...p.rs.map((r) => mk('td', r ? r.pts : '', 'num')), mk('td', p.total, 'num tot'), mk('td', gross, 'num'));
+      tr.onclick = () => { open.has(p.id) ? open.delete(p.id) : open.add(p.id); draw(); };
+      tb.append(tr);
+      if (open.has(p.id)) { const r2 = mk('tr'); const td = mk('td', null, 'sc-cell'); td.colSpan = ncol; card(td, p); r2.append(td); tb.append(r2); }
+    }
+  };
+  function card(box, p) {
+    const t = mk('table', null, 'sc-table sc-player'); const H = [...Array(18).keys()];
+    const sum = (a, s, e) => a.slice(s, e).reduce((x, y) => x + (y || 0), 0);
+    const line = (label, cells, cls) => { const tr = t.insertRow(); if (cls) tr.className = cls; tr.append(mk('th', label));
+      for (const c of cells) { const td = mk('td'); if (c instanceof Node) td.append(c); else td.textContent = c == null ? '' : c; tr.append(td); } };
+    const split = (f, tot) => [...H.slice(0, 9).map(f), tot(0, 9), ...H.slice(9).map(f), tot(9, 18), tot(0, 18)];
+    line('Hola', split((i) => i + 1, (s, e) => (s === 0 && e === 9 ? 'Út' : s === 9 ? 'Inn' : 'Alls')), 'sc-head');
+    line('Par', split((i) => PAR[i], (s, e) => sum(PAR, s, e)), 'sc-sub');
+    line('Forgj.', split((i) => SI[i], () => ''), 'sc-sub');
+    for (const r of p.played) {
+      const g = (i) => { const x = r.scores[i]; const s = mk('span', x == null ? '–' : x, 'sc-g');
+        if (x != null) { const dp = x - PAR[i] - st(r.hcp, i); s.classList.add(dp <= -2 ? 'sc-eagle' : dp === -1 ? 'sc-birdie' : dp === 0 ? 'sc-par' : dp === 1 ? 'sc-bogey' : 'sc-dbl'); } return s; };
+      line(`H${r.n} högg`, split(g, (s, e) => (r.scores.slice(s, e).some((x) => x == null) ? '–' : sum(r.scores, s, e))));
+      line(`H${r.n} punktar`, split((i) => r.per[i], (s, e) => sum(r.per, s, e)), 'sc-ptsrow');
+    }
+    const head = mk('div', null, 'sc-phead'); head.append(mk('b', p.name), document.createTextNode(` · leikforgjöf ${p.played.map((r) => r.hcp).join(' / ')} · ${p.total} punktar`));
+    const wrap = mk('div', null, 'sc-wrap'); wrap.append(t);
+    box.replaceChildren(head, wrap, mk('p', 'Litir sýna nettóskor miðað við par: rautt = fugl eða betra nettó, blátt = skolli eða verra nettó.', 'sc-note'));
+  }
+  draw();
+}
+</script>
+</body>
+</html>

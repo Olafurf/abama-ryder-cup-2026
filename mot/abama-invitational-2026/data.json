@@ -1,0 +1,713 @@
+{
+ "title": "Abama Invitational 2026",
+ "place": "Abama Golf, Tenerife",
+ "dates": "Desember 2026",
+ "format": "Punktakeppni (Stableford NET) með fullri leikforgjöf. Allir hringir telja.",
+ "course": {
+  "name": "Abama Golf",
+  "par": [
+   4,
+   4,
+   5,
+   3,
+   4,
+   5,
+   3,
+   4,
+   4,
+   5,
+   4,
+   3,
+   4,
+   3,
+   4,
+   4,
+   5,
+   4
+  ],
+  "si": [
+   9,
+   7,
+   11,
+   5,
+   13,
+   15,
+   17,
+   1,
+   3,
+   12,
+   10,
+   14,
+   16,
+   18,
+   4,
+   6,
+   8,
+   2
+  ]
+ },
+ "players": [
+  {
+   "id": "asgeir",
+   "name": "Asgeir Olafur Olafsson"
+  },
+  {
+   "id": "james",
+   "name": "James Hay"
+  },
+  {
+   "id": "magnus",
+   "name": "Magnus Karlsson"
+  },
+  {
+   "id": "olafur-arnar",
+   "name": "Ólafur Arnar Friðriksson"
+  },
+  {
+   "id": "petur",
+   "name": "Pétur Jóhannsson"
+  },
+  {
+   "id": "sturla",
+   "name": "Sturla Guðlaugsson"
+  },
+  {
+   "id": "aegir",
+   "name": "Ægir Jóhannsson"
+  },
+  {
+   "id": "ellert",
+   "name": "Ellert Stefánsson"
+  },
+  {
+   "id": "gissur",
+   "name": "Gissur Ágústsson"
+  },
+  {
+   "id": "olafur-dor",
+   "name": "Ólafur Dór Baldursson"
+  },
+  {
+   "id": "ragnar",
+   "name": "Ragnar Már Valsson"
+  },
+  {
+   "id": "thordur",
+   "name": "Þórður Guðlaugsson"
+  }
+ ],
+ "rounds": [
+  {
+   "n": 1,
+   "label": "1. hringur",
+   "cards": [
+    {
+     "pid": "ellert",
+     "hcp": 13,
+     "scores": [
+      4,
+      5,
+      6,
+      4,
+      3,
+      4,
+      4,
+      6,
+      4,
+      5,
+      3,
+      3,
+      4,
+      5,
+      6,
+      5,
+      6,
+      7
+     ],
+     "points": 37
+    },
+    {
+     "pid": "sturla",
+     "hcp": 27,
+     "scores": [
+      6,
+      4,
+      9,
+      5,
+      5,
+      5,
+      8,
+      6,
+      8,
+      6,
+      6,
+      4,
+      6,
+      2,
+      5,
+      7,
+      5,
+      8
+     ],
+     "points": 33
+    },
+    {
+     "pid": "magnus",
+     "hcp": 13,
+     "scores": [
+      3,
+      5,
+      8,
+      3,
+      6,
+      4,
+      4,
+      8,
+      5,
+      5,
+      4,
+      4,
+      6,
+      3,
+      7,
+      6,
+      5,
+      4
+     ],
+     "points": 32
+    },
+    {
+     "pid": "olafur-dor",
+     "hcp": 22,
+     "scores": [
+      5,
+      5,
+      8,
+      3,
+      7,
+      5,
+      4,
+      6,
+      5,
+      6,
+      5,
+      3,
+      6,
+      3,
+      9,
+      6,
+      6,
+      7
+     ],
+     "points": 32
+    },
+    {
+     "pid": "james",
+     "hcp": 4,
+     "scores": [
+      5,
+      4,
+      5,
+      5,
+      5,
+      4,
+      3,
+      5,
+      4,
+      8,
+      4,
+      3,
+      4,
+      3,
+      6,
+      4,
+      5,
+      5
+     ],
+     "points": 31
+    },
+    {
+     "pid": "ragnar",
+     "hcp": 11,
+     "scores": [
+      5,
+      4,
+      6,
+      7,
+      4,
+      5,
+      4,
+      6,
+      6,
+      6,
+      4,
+      4,
+      5,
+      5,
+      5,
+      4,
+      6,
+      5
+     ],
+     "points": 29
+    },
+    {
+     "pid": "aegir",
+     "hcp": 13,
+     "scores": [
+      5,
+      5,
+      7,
+      4,
+      5,
+      4,
+      5,
+      4,
+      5,
+      5,
+      null,
+      5,
+      6,
+      3,
+      5,
+      4,
+      7,
+      6
+     ],
+     "points": 29
+    },
+    {
+     "pid": "olafur-arnar",
+     "hcp": 16,
+     "scores": [
+      6,
+      4,
+      10,
+      6,
+      5,
+      7,
+      4,
+      6,
+      5,
+      4,
+      5,
+      3,
+      4,
+      3,
+      7,
+      5,
+      7,
+      6
+     ],
+     "points": 29
+    },
+    {
+     "pid": "asgeir",
+     "hcp": 18,
+     "scores": [
+      5,
+      5,
+      7,
+      5,
+      6,
+      5,
+      6,
+      6,
+      6,
+      5,
+      5,
+      4,
+      5,
+      4,
+      6,
+      4,
+      7,
+      7
+     ],
+     "points": 28
+    },
+    {
+     "pid": "gissur",
+     "hcp": 21,
+     "scores": [
+      6,
+      6,
+      9,
+      5,
+      7,
+      5,
+      5,
+      6,
+      5,
+      5,
+      5,
+      4,
+      null,
+      5,
+      5,
+      6,
+      6,
+      7
+     ],
+     "points": 26
+    },
+    {
+     "pid": "petur",
+     "hcp": 18,
+     "scores": [
+      5,
+      5,
+      8,
+      8,
+      6,
+      7,
+      3,
+      6,
+      4,
+      8,
+      5,
+      4,
+      5,
+      4,
+      8,
+      6,
+      7,
+      5
+     ],
+     "points": 25
+    },
+    {
+     "pid": "thordur",
+     "hcp": 15,
+     "scores": [
+      8,
+      5,
+      8,
+      4,
+      7,
+      5,
+      4,
+      8,
+      6,
+      7,
+      3,
+      5,
+      7,
+      5,
+      7,
+      6,
+      4,
+      6
+     ],
+     "points": 21
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "label": "2. hringur",
+   "cards": [
+    {
+     "pid": "magnus",
+     "hcp": 13,
+     "scores": [
+      5,
+      5,
+      7,
+      4,
+      6,
+      3,
+      3,
+      4,
+      4,
+      null,
+      4,
+      3,
+      4,
+      4,
+      5,
+      5,
+      5,
+      6
+     ],
+     "points": 36
+    },
+    {
+     "pid": "petur",
+     "hcp": 18,
+     "scores": [
+      6,
+      5,
+      6,
+      4,
+      6,
+      6,
+      3,
+      5,
+      5,
+      7,
+      6,
+      4,
+      5,
+      4,
+      5,
+      5,
+      5,
+      5
+     ],
+     "points": 34
+    },
+    {
+     "pid": "olafur-dor",
+     "hcp": 22,
+     "scores": [
+      4,
+      5,
+      7,
+      4,
+      8,
+      6,
+      6,
+      6,
+      4,
+      9,
+      5,
+      3,
+      4,
+      4,
+      6,
+      6,
+      6,
+      9
+     ],
+     "points": 31
+    },
+    {
+     "pid": "ellert",
+     "hcp": 13,
+     "scores": [
+      6,
+      5,
+      5,
+      4,
+      5,
+      4,
+      5,
+      5,
+      7,
+      5,
+      6,
+      3,
+      5,
+      4,
+      5,
+      7,
+      5,
+      5
+     ],
+     "points": 30
+    },
+    {
+     "pid": "sturla",
+     "hcp": 27,
+     "scores": [
+      7,
+      7,
+      4,
+      5,
+      8,
+      6,
+      5,
+      5,
+      5,
+      8,
+      6,
+      6,
+      6,
+      4,
+      7,
+      6,
+      7,
+      4
+     ],
+     "points": 30
+    },
+    {
+     "pid": "gissur",
+     "hcp": 21,
+     "scores": [
+      8,
+      7,
+      7,
+      6,
+      6,
+      5,
+      5,
+      5,
+      5,
+      6,
+      6,
+      5,
+      4,
+      3,
+      5,
+      6,
+      8,
+      4
+     ],
+     "points": 29
+    },
+    {
+     "pid": "james",
+     "hcp": 4,
+     "scores": [
+      null,
+      4,
+      5,
+      5,
+      5,
+      4,
+      4,
+      4,
+      5,
+      5,
+      5,
+      3,
+      5,
+      3,
+      5,
+      6,
+      5,
+      5
+     ],
+     "points": 28
+    },
+    {
+     "pid": "asgeir",
+     "hcp": 18,
+     "scores": [
+      5,
+      4,
+      6,
+      5,
+      9,
+      4,
+      6,
+      6,
+      8,
+      9,
+      5,
+      4,
+      5,
+      4,
+      5,
+      5,
+      6,
+      6
+     ],
+     "points": 28
+    },
+    {
+     "pid": "ragnar",
+     "hcp": 11,
+     "scores": [
+      5,
+      null,
+      6,
+      null,
+      6,
+      4,
+      3,
+      5,
+      5,
+      6,
+      5,
+      3,
+      6,
+      4,
+      5,
+      6,
+      5,
+      5
+     ],
+     "points": 27
+    },
+    {
+     "pid": "aegir",
+     "hcp": 13,
+     "scores": [
+      5,
+      5,
+      5,
+      3,
+      4,
+      7,
+      4,
+      6,
+      8,
+      6,
+      4,
+      4,
+      7,
+      4,
+      5,
+      6,
+      7,
+      6
+     ],
+     "points": 27
+    },
+    {
+     "pid": "thordur",
+     "hcp": 15,
+     "scores": [
+      5,
+      5,
+      6,
+      4,
+      8,
+      8,
+      5,
+      5,
+      6,
+      7,
+      5,
+      3,
+      6,
+      3,
+      6,
+      5,
+      6,
+      4
+     ],
+     "points": 27
+    },
+    {
+     "pid": "olafur-arnar",
+     "hcp": 16,
+     "scores": [
+      7,
+      5,
+      7,
+      6,
+      6,
+      6,
+      4,
+      6,
+      7,
+      7,
+      8,
+      2,
+      6,
+      3,
+      7,
+      5,
+      7,
+      5
+     ],
+     "points": 21
+    }
+   ]
+  }
+ ]
+}
