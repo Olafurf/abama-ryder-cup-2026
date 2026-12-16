@@ -16,3 +16,5 @@
 .sc-note { color: var(--sc-muted); font-size: 12px; margin: 4px 0 0; }
 .sc-row { cursor: pointer; }
 .sc-row:hover td { background: var(--sc-tot); }
+.sc-st { display: inline-block; min-width: 26px; padding: 2px 3px; border-radius: 4px; font-size: 11px; }
+.sc-st-as { color: var(--sc-muted); border: 1px solid var(--sc-line); }

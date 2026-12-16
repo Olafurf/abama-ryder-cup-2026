@@ -52,7 +52,8 @@ function rcScorecard(box, m, cards, course, colors) {
   const stCell = (i) => {
     const v = status[i]; if (v == null) return '';
     const s = mk('span', v === 0 ? 'AS' : Math.abs(v) + (v > 0 ? 'R' : 'B'), 'sc-st');
-    if (v) s.style.color = colors[v > 0 ? 'Reds' : 'Blues'];
+    s.classList.add(v > 0 ? 'sc-st-r' : v < 0 ? 'sc-st-b' : 'sc-st-as');
+    if (v) { s.style.background = colors[v > 0 ? 'Reds' : 'Blues']; s.style.color = '#fff'; }
     if (hw[i]) s.style.fontWeight = '700';
     return s;
   };
