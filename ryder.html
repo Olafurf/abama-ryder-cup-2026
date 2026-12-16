@@ -223,7 +223,7 @@ function render(D) {
   [...sb.values()].sort((a, b) => b.top - a.top || b.total - a.total || a.name.localeCompare(b.name, 'is')).forEach((p, i) => {
     if (sprev === null || p.top !== sprev) { srank = i + 1; sprev = p.top; }
     const tr = sfb.insertRow();
-    const nm = el('td'); const dot = el('span', null, 'dot'); dot.style.background = p.team === 'Reds' ? RED : BLUE; nm.append(dot, document.createTextNode(p.name));
+    const nm = el('td'); const dot = el('span', null, 'dot'); dot.style.background = p.team === 'Reds' ? RED : BLUE; nm.append(dot, document.createTextNode(p.name + (['', ' 🥇', ' 🥈', ' 🥉'][srank] || '')));
     tr.append(el('td', srank), nm, el('td', p.playhcp, 'num'));
     for (let n = 1; n <= maxR; n++) { const c = el('td', p.u[n] ?? '–', 'num'); if (p.u[n] != null && !p.counted.has(n)) { c.style.color = 'var(--muted)'; c.style.textDecoration = 'line-through'; c.title = 'Telur ekki'; } tr.append(c); }
     const tc = el('td', p.top, 'num'); tc.style.fontWeight = '700';
