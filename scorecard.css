@@ -18,3 +18,7 @@
 .sc-row:hover td { background: var(--sc-tot); }
 .sc-st { display: inline-block; min-width: 26px; padding: 2px 3px; border-radius: 4px; font-size: 11px; }
 .sc-st-as { color: var(--sc-muted); border: 1px solid var(--sc-line); }
+.sc-isbest { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
+.sc-bestrow th, .sc-bestrow td { border-top: 2px solid var(--sc-muted); font-weight: 600; }
+.sc-phead { margin: 6px 0 2px; font-size: 13px; }
+.sc-chev { color: var(--sc-muted); font-weight: 400; }

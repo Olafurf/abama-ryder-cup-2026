@@ -66,3 +66,94 @@ function rcScorecard(box, m, cards, course, colors) {
   const calc = fin > 0 ? 'Reds' : fin < 0 ? 'Blues' : 'Jafnt';
   if (m.winner && calc !== m.winner) box.append(mk('p', `Athugið: útreikningur úr skorkortinu gefur ${fin === 0 ? 'jafntefli' : calc + ' ' + Math.abs(fin) + 'UP'}, en skráð úrslit úr appinu eru ${m.winner === 'Jafnt' ? 'jafntefli' : m.winner + ' ' + m.score}. Skráðu úrslitin gilda.`, 'sc-note'));
 }
+
+// Draumahringur: besta skor hvers leikmanns á hverri holu úr öllum hringjum.
+function rcEclectic(box, cards, players, course, colors) {
+  const PAR = course.par, SI = course.si;
+  const st = (h, i) => Math.floor(h / 18) + (SI[i] <= h % 18 ? 1 : 0);
+  const mk = (tag, txt, cls) => { const e = document.createElement(tag); if (txt != null) e.textContent = txt; if (cls) e.className = cls; return e; };
+  const sum = (a, s, e) => a.slice(s, e).reduce((x, y) => x + (y || 0), 0);
+  const by = new Map();
+  for (const c of cards) {
+    let sc = c.scores; if (typeof sc === 'string') { try { sc = JSON.parse(sc); } catch (e) { sc = []; } }
+    if (!Array.isArray(sc)) continue;
+    const r = by.get(c.name) || { name: c.name, hcp: Number(c.playhcp), best: Array(18).fill(null), rounds: 0, list: [] };
+    r.rounds++; r.list.push({ round: c.round, scores: sc }); r.hcp = Number(c.playhcp);
+    sc.forEach((x, i) => { if (x != null && (r.best[i] == null || x < r.best[i])) r.best[i] = x; });
+    by.set(c.name, r);
+  }
+  const teamOf = new Map(players.map((p) => [p.name, p.team]));
+  const rows = [...by.values()].map((r) => {
+    const pts = r.best.reduce((t, x, i) => t + (x == null ? 0 : Math.max(0, 2 + PAR[i] + st(r.hcp, i) - x)), 0);
+    const gross = r.best.some((x) => x == null) ? null : sum(r.best, 0, 18);
+    return { ...r, pts, gross, team: teamOf.get(r.name) };
+  }).sort((a, b) => b.pts - a.pts || (a.gross ?? 999) - (b.gross ?? 999));
+  box.replaceChildren();
+  if (!rows.length) { box.append(mk('p', 'Engin skorkort komin.', 'sc-note')); return; }
+  const wrap = mk('div', null, 'sc-wrap'); const t = mk('table', null, 'sc-table');
+  const holes = [...Array(18).keys()];
+  const line = (label, f, tot, extra, cls) => {
+    const tr = t.insertRow(); if (cls) tr.className = cls;
+    const th = mk('th'); if (label instanceof Node) th.append(label); else th.textContent = label; tr.append(th);
+    const cells = [...holes.slice(0, 9).map(f), tot(0, 9), ...holes.slice(9).map(f), tot(9, 18), tot(0, 18), ...extra];
+    for (const c of cells) { const td = mk('td'); if (c instanceof Node) td.append(c); else td.textContent = c == null ? '' : c; tr.append(td); }
+  };
+  line('Hola', (i) => i + 1, (s, e) => (s === 0 && e === 9 ? 'Út' : s === 9 ? 'Inn' : 'Alls'), ['+/-', 'Punktar'], 'sc-head');
+  line('Par', (i) => PAR[i], (s, e) => sum(PAR, s, e), ['', ''], 'sc-sub');
+  for (const r of rows) {
+    const lab = mk('span'); const d = mk('span', null, 'sc-dot'); d.style.background = colors[r.team] || 'gray';
+    lab.append(d, document.createTextNode(`${r.name} (${r.hcp})`));
+    const cell = (i) => {
+      const x = r.best[i]; const s = mk('span', x == null ? '–' : x, 'sc-g');
+      if (x != null) { const dp = x - PAR[i]; s.classList.add(dp <= -2 ? 'sc-eagle' : dp === -1 ? 'sc-birdie' : dp === 0 ? 'sc-par' : dp === 1 ? 'sc-bogey' : 'sc-dbl'); }
+      return s;
+    };
+    const tot = (s, e) => r.best.slice(s, e).some((x) => x == null) ? '–' : sum(r.best, s, e);
+    const diff = r.gross == null ? '–' : (r.gross - 72 > 0 ? '+' : '') + (r.gross - 72 || 'E');
+    line(lab, cell, tot, [diff, mk('b', String(r.pts))]);
+    const tr = t.rows[t.rows.length - 1]; tr.classList.add('sc-row');
+    tr.firstChild.append(mk('span', ' ▸', 'sc-chev'));
+    let open = null;
+    tr.onclick = () => {
+      if (open) { open.remove(); open = null; tr.querySelector('.sc-chev').textContent = ' ▸'; return; }
+      tr.querySelector('.sc-chev').textContent = ' ▾';
+      open = document.createElement('tr'); const td = mk('td'); td.colSpan = 24; td.style.textAlign = 'left'; open.append(td); tr.after(open);
+      rcPlayerCard(td, r, course, colors[r.team]);
+    };
+  }
+  wrap.append(t); box.append(wrap);
+  box.append(mk('p', `Besta högg hvers leikmanns á hverri holu úr öllum ${Math.max(...rows.map((r) => r.rounds))} hringjunum. Punktar eru Stableford með fullri leikforgjöf; röðun eftir punktum.`, 'sc-note'));
+}
+
+// Skorkort eins leikmanns: allir hringir og besta skor á holu.
+function rcPlayerCard(box, r, course, color) {
+  const PAR = course.par, SI = course.si;
+  const st = (h, i) => Math.floor(h / 18) + (SI[i] <= h % 18 ? 1 : 0);
+  const mk = (tag, txt, cls) => { const e = document.createElement(tag); if (txt != null) e.textContent = txt; if (cls) e.className = cls; return e; };
+  const sum = (a, s, e) => a.slice(s, e).reduce((x, y) => x + (y || 0), 0);
+  const pts = (g) => g.reduce((t, x, i) => t + (x == null ? 0 : Math.max(0, 2 + PAR[i] + st(r.hcp, i) - x)), 0);
+  const t = mk('table', null, 'sc-table sc-player');
+  const holes = [...Array(18).keys()];
+  const line = (label, f, tot, extra, cls) => {
+    const tr = t.insertRow(); if (cls) tr.className = cls;
+    tr.append(mk('th', label));
+    for (const c of [...holes.slice(0, 9).map(f), tot(0, 9), ...holes.slice(9).map(f), tot(9, 18), tot(0, 18), extra]) { const td = mk('td'); if (c instanceof Node) td.append(c); else td.textContent = c == null ? '' : c; tr.append(td); }
+  };
+  const g = (arr, bestMark) => (i) => {
+    const x = arr[i]; const s = mk('span', x == null ? '–' : x, 'sc-g');
+    if (x != null) { const dp = x - PAR[i]; s.classList.add(dp <= -2 ? 'sc-eagle' : dp === -1 ? 'sc-birdie' : dp === 0 ? 'sc-par' : dp === 1 ? 'sc-bogey' : 'sc-dbl'); }
+    if (bestMark && x != null && x === r.best[i]) s.classList.add('sc-isbest');
+    return s;
+  };
+  const tot = (arr) => (s, e) => arr.slice(s, e).some((x) => x == null) ? '–' : sum(arr, s, e);
+  line('Hola', (i) => i + 1, (s, e) => (s === 0 && e === 9 ? 'Út' : s === 9 ? 'Inn' : 'Alls'), 'Punktar', 'sc-head');
+  line('Par', (i) => PAR[i], (s, e) => sum(PAR, s, e), '', 'sc-sub');
+  line('Forgj.', (i) => SI[i], () => '', '', 'sc-sub');
+  const list = [...r.list].sort((a, b) => parseInt(a.round, 10) - parseInt(b.round, 10));
+  for (const c of list) line('U' + (parseInt(c.round, 10) || c.round), g(c.scores, true), tot(c.scores), pts(c.scores));
+  line('Best', g(r.best, false), tot(r.best), mk('b', String(pts(r.best))), 'sc-bestrow');
+  const head = mk('div', null, 'sc-phead'); const d = mk('span', null, 'sc-dot'); d.style.background = color || 'gray';
+  head.append(d, mk('b', r.name), document.createTextNode(` · leikforgjöf ${r.hcp} · ${list.length} hringir`));
+  const wrap = mk('div', null, 'sc-wrap'); wrap.append(t);
+  box.replaceChildren(head, wrap, mk('p', 'Undirstrikuð skor eru þau sem fóru í draumahringinn (neðsta línan).', 'sc-note'));
+}

@@ -83,6 +83,11 @@ footer { color:var(--muted); font-size:12px; text-align:center; }
   </section>
 
   <section class="card">
+    <h2>Draumahringur – besta skor á hverri holu</h2>
+    <div id="eclectic" style="--sc-line: var(--line); --sc-muted: var(--muted); --sc-tot: rgba(127,127,127,.08);"></div>
+  </section>
+
+  <section class="card">
     <h2>Leikir</h2>
     <p class="note" style="margin:0 0 10px">Smelltu á leik til að sjá skorkortið.</p>
     <div class="filters" id="filters"></div>
@@ -193,6 +198,7 @@ function render(D) {
     }
   }
   drawMatches();
+  rcEclectic(document.getElementById('eclectic'), D.cards || [], D.players, D.course, { Reds: RED, Blues: BLUE });
 }
 
 function drawChart(rows) {
