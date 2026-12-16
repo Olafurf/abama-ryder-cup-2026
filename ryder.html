@@ -60,7 +60,7 @@ footer { color:var(--muted); font-size:12px; text-align:center; }
     </div>
     <div class="track" id="bar"></div>
     <p class="note" id="barnote"></p>
-    <p class="note">Holukeppni með fullri forgjöf. Sigur gefur 1 stig, jafntefli ½. Í betri bolta fá báðir leikmenn sigurliðsins stig. Stableford-punktar samtals: Reds <b id="redsf"></b>, Blues <b id="bluesf"></b>.</p>
+    <p class="note">Holukeppni með fullri forgjöf. Sigur gefur 1 stig, jafntefli ½. Í betri bolta fá báðir leikmenn sigurliðsins stig.</p>
   </section>
 
   <section class="card">
@@ -76,10 +76,19 @@ footer { color:var(--muted); font-size:12px; text-align:center; }
   <section class="card">
     <h2>Stigatafla einstaklinga</h2>
     <div class="tw"><table>
-      <thead><tr><th>Sæti</th><th>Leikmaður</th><th class="num">Forgj.</th><th class="num">Leikir</th><th class="num">S</th><th class="num">J</th><th class="num">T</th><th class="num">Stig</th><th class="num">Punktar</th></tr></thead>
+      <thead><tr><th>Sæti</th><th>Leikmaður</th><th class="num">Forgj.</th><th class="num">Leikir</th><th class="num">S</th><th class="num">J</th><th class="num">T</th><th class="num">Stig</th></tr></thead>
       <tbody id="players"></tbody>
     </table></div>
-    <p class="note">S = sigrar, J = jafntefli, T = töp. Jöfn stig raðast eftir Stableford-punktum (nettó) úr öllum umferðum.</p>
+    <p class="note">S = sigrar, J = jafntefli, T = töp. Aðeins holukeppni; punktakeppnin er sér hér fyrir neðan.</p>
+  </section>
+
+  <section class="card">
+    <h2>Punktakeppni</h2>
+    <p class="note" style="margin:0 0 10px">Sér einstaklingskeppni í Stableford-punktum (nettó, full leikforgjöf), óháð holukeppninni. Allir hringir telja.</p>
+    <div class="tw"><table>
+      <thead><tr id="sfhead"><th>Sæti</th><th>Leikmaður</th><th class="num">Lforgj.</th></tr></thead>
+      <tbody id="sfrows"></tbody>
+    </table></div>
   </section>
 
   <section class="card">
@@ -115,14 +124,10 @@ function render(D) {
   const M = D.matches.filter((m) => m.status === 'Lokið');
   const tot = { Reds: 0, Blues: 0 };
   for (const m of M) { if (m.winner === 'Jafnt') { tot.Reds += .5; tot.Blues += .5; } else if (tot[m.winner] != null) tot[m.winner] += 1; }
-  const sfT = { Reds: 0, Blues: 0 };
-  for (const s of D.stableford) sfT[s.team] += s.points;
   const planned = D.plannedMatches || M.length, win = planned / 2 + .5;
 
   document.getElementById('redpts').textContent = fmt(tot.Reds);
   document.getElementById('bluepts').textContent = fmt(tot.Blues);
-  document.getElementById('redsf').textContent = sfT.Reds;
-  document.getElementById('bluesf').textContent = sfT.Blues;
   const lead = document.getElementById('lead');
   if (tot.Reds >= win) lead.textContent = `Team Reds unnu keppnina, ${fmt(tot.Reds)} gegn ${fmt(tot.Blues)}.`;
   else if (tot.Blues >= win) lead.textContent = `Team Blues unnu keppnina, ${fmt(tot.Blues)} gegn ${fmt(tot.Reds)}.`;
@@ -154,19 +159,18 @@ function render(D) {
   // players
   const P = D.players.map((p) => ({ ...p, played: 0, won: 0, halved: 0, lost: 0, points: 0, sf: 0 }));
   const by = new Map(P.map((p) => [p.name, p]));
-  for (const s of D.stableford) { const p = by.get(s.name); if (p) p.sf += s.points; }
   for (const m of M) for (const [side, ns] of [['Reds', [m.reds1, m.reds2]], ['Blues', [m.blues1, m.blues2]]]) for (const n of ns) {
     const p = n && by.get(n); if (!p) continue; p.played++;
     if (m.winner === side) { p.won++; p.points++; } else if (m.winner === 'Jafnt') { p.halved++; p.points += .5; } else p.lost++;
   }
-  P.sort((a, b) => b.points - a.points || b.sf - a.sf || a.name.localeCompare(b.name, 'is'));
+  P.sort((a, b) => b.points - a.points || b.won - a.won || a.name.localeCompare(b.name, 'is'));
   const pt = document.getElementById('players');
   let rank = 0, prev = null;
   P.forEach((p, i) => {
     if (prev === null || p.points !== prev) { rank = i + 1; prev = p.points; }
     const tr = pt.insertRow();
     const nm = el('td'); const dot = el('span', null, 'dot'); dot.style.background = p.team === 'Reds' ? RED : BLUE; nm.append(dot, document.createTextNode(p.name));
-    tr.append(el('td', rank), nm, el('td', Number(p.hcp).toFixed(1), 'num'), el('td', p.played, 'num'), el('td', p.won, 'num'), el('td', p.halved, 'num'), el('td', p.lost, 'num'), el('td', fmt(p.points), 'num'), el('td', p.sf, 'num'));
+    tr.append(el('td', rank), nm, el('td', Number(p.hcp).toFixed(1), 'num'), el('td', p.played, 'num'), el('td', p.won, 'num'), el('td', p.halved, 'num'), el('td', p.lost, 'num'), el('td', fmt(p.points), 'num'));
   });
 
   // matches with round filter
@@ -198,6 +202,27 @@ function render(D) {
     }
   }
   drawMatches();
+  // punktakeppni
+  const sb = new Map(); let maxR = 0;
+  for (const s of D.stableford) {
+    const n = parseInt(s.round, 10); maxR = Math.max(maxR, n);
+    const r = sb.get(s.name) || { name: s.name, team: s.team, playhcp: s.playhcp, u: {}, total: 0, best: 0 };
+    r.u[n] = s.points; r.total += s.points; r.best = Math.max(r.best, s.points); sb.set(s.name, r);
+  }
+  const sh = document.getElementById('sfhead');
+  for (let n = 1; n <= maxR; n++) sh.append(el('th', 'U' + n, 'num'));
+  sh.append(el('th', 'Besti', 'num'), el('th', 'Alls', 'num'));
+  const sfb = document.getElementById('sfrows');
+  let srank = 0, sprev = null;
+  [...sb.values()].sort((a, b) => b.total - a.total || b.best - a.best || a.name.localeCompare(b.name, 'is')).forEach((p, i) => {
+    if (sprev === null || p.total !== sprev) { srank = i + 1; sprev = p.total; }
+    const tr = sfb.insertRow();
+    const nm = el('td'); const dot = el('span', null, 'dot'); dot.style.background = p.team === 'Reds' ? RED : BLUE; nm.append(dot, document.createTextNode(p.name));
+    tr.append(el('td', srank), nm, el('td', p.playhcp, 'num'));
+    for (let n = 1; n <= maxR; n++) { const c = el('td', p.u[n] ?? '–', 'num'); if (p.u[n] === p.best) c.style.fontWeight = '600'; tr.append(c); }
+    const tc = el('td', p.total, 'num'); tc.style.fontWeight = '700';
+    tr.append(el('td', p.best, 'num'), tc);
+  });
   rcEclectic(document.getElementById('eclectic'), D.cards || [], D.players, D.course, { Reds: RED, Blues: BLUE });
 }
 
