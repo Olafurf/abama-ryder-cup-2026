@@ -1,0 +1,933 @@
+{
+ "players": [
+  {
+   "name": "Ægir Jóhannsson",
+   "team": "Blues",
+   "hcp": 11.2
+  },
+  {
+   "name": "Ellert Stefánsson",
+   "team": "Blues",
+   "hcp": 11.2
+  },
+  {
+   "name": "Gissur Ágústsson",
+   "team": "Blues",
+   "hcp": 17.3
+  },
+  {
+   "name": "Ólafur Dór Baldursson",
+   "team": "Blues",
+   "hcp": 18.3
+  },
+  {
+   "name": "Ragnar Már Valsson",
+   "team": "Blues",
+   "hcp": 9.0
+  },
+  {
+   "name": "Þórður Guðlaugsson",
+   "team": "Blues",
+   "hcp": 12.7
+  },
+  {
+   "name": "Asgeir Olafur Olafsson",
+   "team": "Reds",
+   "hcp": 15.3
+  },
+  {
+   "name": "James Hay",
+   "team": "Reds",
+   "hcp": 3.6
+  },
+  {
+   "name": "Magnus Karlsson",
+   "team": "Reds",
+   "hcp": 11.2
+  },
+  {
+   "name": "Ólafur Arnar Friðriksson",
+   "team": "Reds",
+   "hcp": 13.7
+  },
+  {
+   "name": "Pétur Jóhannsson",
+   "team": "Reds",
+   "hcp": 15.4
+  },
+  {
+   "name": "Sturla Guðlaugsson",
+   "team": "Reds",
+   "hcp": 22.4
+  }
+ ],
+ "matches": [
+  {
+   "nr": 1,
+   "round": "1. umferð",
+   "type": "Tvímenningur",
+   "reds1": "James Hay",
+   "reds2": "",
+   "blues1": "Ragnar Már Valsson",
+   "blues2": "",
+   "status": "Lokið",
+   "winner": "Reds",
+   "score": "2&1"
+  },
+  {
+   "nr": 2,
+   "round": "1. umferð",
+   "type": "Tvímenningur",
+   "reds1": "Magnus Karlsson",
+   "reds2": "",
+   "blues1": "Ægir Jóhannsson",
+   "blues2": "",
+   "status": "Lokið",
+   "winner": "Reds",
+   "score": "2UP"
+  },
+  {
+   "nr": 3,
+   "round": "1. umferð",
+   "type": "Tvímenningur",
+   "reds1": "Ólafur Arnar Friðriksson",
+   "reds2": "",
+   "blues1": "Ellert Stefánsson",
+   "blues2": "",
+   "status": "Lokið",
+   "winner": "Blues",
+   "score": "4&3"
+  },
+  {
+   "nr": 4,
+   "round": "1. umferð",
+   "type": "Tvímenningur",
+   "reds1": "Pétur Jóhannsson",
+   "reds2": "",
+   "blues1": "Þórður Guðlaugsson",
+   "blues2": "",
+   "status": "Lokið",
+   "winner": "Blues",
+   "score": "3&2"
+  },
+  {
+   "nr": 5,
+   "round": "1. umferð",
+   "type": "Tvímenningur",
+   "reds1": "Asgeir Olafur Olafsson",
+   "reds2": "",
+   "blues1": "Gissur Ágústsson",
+   "blues2": "",
+   "status": "Lokið",
+   "winner": "Reds",
+   "score": "2&1"
+  },
+  {
+   "nr": 6,
+   "round": "1. umferð",
+   "type": "Tvímenningur",
+   "reds1": "Sturla Guðlaugsson",
+   "reds2": "",
+   "blues1": "Ólafur Dór Baldursson",
+   "blues2": "",
+   "status": "Lokið",
+   "winner": "Blues",
+   "score": "2UP"
+  },
+  {
+   "nr": 7,
+   "round": "2. umferð",
+   "type": "Betri bolti",
+   "reds1": "Magnus Karlsson",
+   "reds2": "Ólafur Arnar Friðriksson",
+   "blues1": "Þórður Guðlaugsson",
+   "blues2": "Ellert Stefánsson",
+   "status": "Lokið",
+   "winner": "Blues",
+   "score": "2&1"
+  },
+  {
+   "nr": 8,
+   "round": "2. umferð",
+   "type": "Betri bolti",
+   "reds1": "James Hay",
+   "reds2": "Asgeir Olafur Olafsson",
+   "blues1": "Ægir Jóhannsson",
+   "blues2": "Ragnar Már Valsson",
+   "status": "Lokið",
+   "winner": "Reds",
+   "score": "1UP"
+  },
+  {
+   "nr": 9,
+   "round": "2. umferð",
+   "type": "Betri bolti",
+   "reds1": "Sturla Guðlaugsson",
+   "reds2": "Pétur Jóhannsson",
+   "blues1": "Gissur Ágústsson",
+   "blues2": "Ólafur Dór Baldursson",
+   "status": "Lokið",
+   "winner": "Blues",
+   "score": "1UP"
+  },
+  {
+   "nr": 10,
+   "round": "3. umferð",
+   "type": "Tvímenningur",
+   "reds1": "Pétur Jóhannsson",
+   "reds2": "",
+   "blues1": "Ellert Stefánsson",
+   "blues2": "",
+   "status": "Lokið",
+   "winner": "Jafnt",
+   "score": "AS"
+  },
+  {
+   "nr": 11,
+   "round": "3. umferð",
+   "type": "Tvímenningur",
+   "reds1": "Sturla Guðlaugsson",
+   "reds2": "",
+   "blues1": "Ægir Jóhannsson",
+   "blues2": "",
+   "status": "Lokið",
+   "winner": "Reds",
+   "score": "1UP"
+  },
+  {
+   "nr": 12,
+   "round": "3. umferð",
+   "type": "Tvímenningur",
+   "reds1": "Magnus Karlsson",
+   "reds2": "",
+   "blues1": "Gissur Ágústsson",
+   "blues2": "",
+   "status": "Lokið",
+   "winner": "Reds",
+   "score": "6&5"
+  },
+  {
+   "nr": 13,
+   "round": "3. umferð",
+   "type": "Tvímenningur",
+   "reds1": "Asgeir Olafur Olafsson",
+   "reds2": "",
+   "blues1": "Ragnar Már Valsson",
+   "blues2": "",
+   "status": "Lokið",
+   "winner": "Reds",
+   "score": "2&1"
+  },
+  {
+   "nr": 14,
+   "round": "3. umferð",
+   "type": "Tvímenningur",
+   "reds1": "Ólafur Arnar Friðriksson",
+   "reds2": "",
+   "blues1": "Þórður Guðlaugsson",
+   "blues2": "",
+   "status": "Lokið",
+   "winner": "Reds",
+   "score": "1UP"
+  },
+  {
+   "nr": 15,
+   "round": "3. umferð",
+   "type": "Tvímenningur",
+   "reds1": "James Hay",
+   "reds2": "",
+   "blues1": "Ólafur Dór Baldursson",
+   "blues2": "",
+   "status": "Lokið",
+   "winner": "Blues",
+   "score": "2&1"
+  },
+  {
+   "nr": 16,
+   "round": "4. umferð",
+   "type": "Betri bolti",
+   "reds1": "Magnus Karlsson",
+   "reds2": "Asgeir Olafur Olafsson",
+   "blues1": "Ragnar Már Valsson",
+   "blues2": "Ólafur Dór Baldursson",
+   "status": "Lokið",
+   "winner": "Blues",
+   "score": "3&2"
+  },
+  {
+   "nr": 17,
+   "round": "4. umferð",
+   "type": "Betri bolti",
+   "reds1": "Sturla Guðlaugsson",
+   "reds2": "James Hay",
+   "blues1": "Þórður Guðlaugsson",
+   "blues2": "Ægir Jóhannsson",
+   "status": "Lokið",
+   "winner": "Blues",
+   "score": "1UP"
+  },
+  {
+   "nr": 18,
+   "round": "4. umferð",
+   "type": "Betri bolti",
+   "reds1": "Ólafur Arnar Friðriksson",
+   "reds2": "Pétur Jóhannsson",
+   "blues1": "Gissur Ágústsson",
+   "blues2": "Ellert Stefánsson",
+   "status": "Lokið",
+   "winner": "Reds",
+   "score": "2&1"
+  },
+  {
+   "nr": 19,
+   "round": "5. umferð",
+   "type": "Tvímenningur",
+   "reds1": "Magnus Karlsson",
+   "reds2": "",
+   "blues1": "Ragnar Már Valsson",
+   "blues2": "",
+   "status": "Lokið",
+   "winner": "Blues",
+   "score": "4&2"
+  },
+  {
+   "nr": 20,
+   "round": "5. umferð",
+   "type": "Tvímenningur",
+   "reds1": "James Hay",
+   "reds2": "",
+   "blues1": "Ellert Stefánsson",
+   "blues2": "",
+   "status": "Lokið",
+   "winner": "Blues",
+   "score": "2&1"
+  },
+  {
+   "nr": 21,
+   "round": "5. umferð",
+   "type": "Tvímenningur",
+   "reds1": "Ólafur Arnar Friðriksson",
+   "reds2": "",
+   "blues1": "Ægir Jóhannsson",
+   "blues2": "",
+   "status": "Lokið",
+   "winner": "Reds",
+   "score": "2&1"
+  },
+  {
+   "nr": 22,
+   "round": "5. umferð",
+   "type": "Tvímenningur",
+   "reds1": "Asgeir Olafur Olafsson",
+   "reds2": "",
+   "blues1": "Þórður Guðlaugsson",
+   "blues2": "",
+   "status": "Lokið",
+   "winner": "Blues",
+   "score": "2&1"
+  },
+  {
+   "nr": 23,
+   "round": "5. umferð",
+   "type": "Tvímenningur",
+   "reds1": "Pétur Jóhannsson",
+   "reds2": "",
+   "blues1": "Ólafur Dór Baldursson",
+   "blues2": "",
+   "status": "Lokið",
+   "winner": "Blues",
+   "score": "5&4"
+  },
+  {
+   "nr": 24,
+   "round": "5. umferð",
+   "type": "Tvímenningur",
+   "reds1": "Sturla Guðlaugsson",
+   "reds2": "",
+   "blues1": "Gissur Ágústsson",
+   "blues2": "",
+   "status": "Lokið",
+   "winner": "Reds",
+   "score": "5&3"
+  },
+  {
+   "nr": 25,
+   "round": "6. umferð",
+   "type": "Tvímenningur",
+   "reds1": "Ólafur Arnar Friðriksson",
+   "reds2": "",
+   "blues1": "Ragnar Már Valsson",
+   "blues2": "",
+   "status": "Lokið",
+   "winner": "Reds",
+   "score": "2&1"
+  },
+  {
+   "nr": 26,
+   "round": "6. umferð",
+   "type": "Tvímenningur",
+   "reds1": "James Hay",
+   "reds2": "",
+   "blues1": "Ægir Jóhannsson",
+   "blues2": "",
+   "status": "Lokið",
+   "winner": "Reds",
+   "score": "2UP"
+  },
+  {
+   "nr": 27,
+   "round": "6. umferð",
+   "type": "Tvímenningur",
+   "reds1": "Magnus Karlsson",
+   "reds2": "",
+   "blues1": "Ellert Stefánsson",
+   "blues2": "",
+   "status": "Lokið",
+   "winner": "Blues",
+   "score": "2&1"
+  },
+  {
+   "nr": 28,
+   "round": "6. umferð",
+   "type": "Tvímenningur",
+   "reds1": "Sturla Guðlaugsson",
+   "reds2": "",
+   "blues1": "Þórður Guðlaugsson",
+   "blues2": "",
+   "status": "Lokið",
+   "winner": "Reds",
+   "score": "1UP"
+  },
+  {
+   "nr": 29,
+   "round": "6. umferð",
+   "type": "Tvímenningur",
+   "reds1": "Pétur Jóhannsson",
+   "reds2": "",
+   "blues1": "Gissur Ágústsson",
+   "blues2": "",
+   "status": "Lokið",
+   "winner": "Reds",
+   "score": "4&3"
+  },
+  {
+   "nr": 30,
+   "round": "6. umferð",
+   "type": "Tvímenningur",
+   "reds1": "Asgeir Olafur Olafsson",
+   "reds2": "",
+   "blues1": "Ólafur Dór Baldursson",
+   "blues2": "",
+   "status": "Lokið",
+   "winner": "Blues",
+   "score": "1UP"
+  }
+ ],
+ "stableford": [
+  {
+   "round": "2. umferð",
+   "name": "Ragnar Már Valsson",
+   "team": "Blues",
+   "playhcp": 11,
+   "points": 28
+  },
+  {
+   "round": "6. umferð",
+   "name": "James Hay",
+   "team": "Reds",
+   "playhcp": 4,
+   "points": 35
+  },
+  {
+   "round": "5. umferð",
+   "name": "Asgeir Olafur Olafsson",
+   "team": "Reds",
+   "playhcp": 18,
+   "points": 30
+  },
+  {
+   "round": "3. umferð",
+   "name": "Ellert Stefánsson",
+   "team": "Blues",
+   "playhcp": 13,
+   "points": 28
+  },
+  {
+   "round": "4. umferð",
+   "name": "Ægir Jóhannsson",
+   "team": "Blues",
+   "playhcp": 13,
+   "points": 32
+  },
+  {
+   "round": "1. umferð",
+   "name": "Gissur Ágústsson",
+   "team": "Blues",
+   "playhcp": 21,
+   "points": 20
+  },
+  {
+   "round": "5. umferð",
+   "name": "Ragnar Már Valsson",
+   "team": "Blues",
+   "playhcp": 11,
+   "points": 35
+  },
+  {
+   "round": "5. umferð",
+   "name": "Magnus Karlsson",
+   "team": "Reds",
+   "playhcp": 13,
+   "points": 30
+  },
+  {
+   "round": "6. umferð",
+   "name": "Ellert Stefánsson",
+   "team": "Blues",
+   "playhcp": 13,
+   "points": 33
+  },
+  {
+   "round": "5. umferð",
+   "name": "Þórður Guðlaugsson",
+   "team": "Blues",
+   "playhcp": 15,
+   "points": 30
+  },
+  {
+   "round": "4. umferð",
+   "name": "Ólafur Dór Baldursson",
+   "team": "Blues",
+   "playhcp": 22,
+   "points": 37
+  },
+  {
+   "round": "2. umferð",
+   "name": "James Hay",
+   "team": "Reds",
+   "playhcp": 4,
+   "points": 37
+  },
+  {
+   "round": "3. umferð",
+   "name": "Ólafur Arnar Friðriksson",
+   "team": "Reds",
+   "playhcp": 16,
+   "points": 32
+  },
+  {
+   "round": "5. umferð",
+   "name": "Ellert Stefánsson",
+   "team": "Blues",
+   "playhcp": 13,
+   "points": 34
+  },
+  {
+   "round": "2. umferð",
+   "name": "Magnus Karlsson",
+   "team": "Reds",
+   "playhcp": 13,
+   "points": 36
+  },
+  {
+   "round": "2. umferð",
+   "name": "Sturla Guðlaugsson",
+   "team": "Reds",
+   "playhcp": 27,
+   "points": 32
+  },
+  {
+   "round": "4. umferð",
+   "name": "Magnus Karlsson",
+   "team": "Reds",
+   "playhcp": 13,
+   "points": 35
+  },
+  {
+   "round": "6. umferð",
+   "name": "Ólafur Dór Baldursson",
+   "team": "Blues",
+   "playhcp": 22,
+   "points": 37
+  },
+  {
+   "round": "6. umferð",
+   "name": "Pétur Jóhannsson",
+   "team": "Reds",
+   "playhcp": 18,
+   "points": 26
+  },
+  {
+   "round": "1. umferð",
+   "name": "Asgeir Olafur Olafsson",
+   "team": "Reds",
+   "playhcp": 18,
+   "points": 26
+  },
+  {
+   "round": "1. umferð",
+   "name": "Ólafur Arnar Friðriksson",
+   "team": "Reds",
+   "playhcp": 16,
+   "points": 24
+  },
+  {
+   "round": "4. umferð",
+   "name": "Þórður Guðlaugsson",
+   "team": "Blues",
+   "playhcp": 15,
+   "points": 30
+  },
+  {
+   "round": "2. umferð",
+   "name": "Þórður Guðlaugsson",
+   "team": "Blues",
+   "playhcp": 15,
+   "points": 29
+  },
+  {
+   "round": "6. umferð",
+   "name": "Gissur Ágústsson",
+   "team": "Blues",
+   "playhcp": 21,
+   "points": 20
+  },
+  {
+   "round": "6. umferð",
+   "name": "Magnus Karlsson",
+   "team": "Reds",
+   "playhcp": 13,
+   "points": 29
+  },
+  {
+   "round": "1. umferð",
+   "name": "James Hay",
+   "team": "Reds",
+   "playhcp": 4,
+   "points": 29
+  },
+  {
+   "round": "4. umferð",
+   "name": "Ragnar Már Valsson",
+   "team": "Blues",
+   "playhcp": 11,
+   "points": 33
+  },
+  {
+   "round": "5. umferð",
+   "name": "Ægir Jóhannsson",
+   "team": "Blues",
+   "playhcp": 13,
+   "points": 29
+  },
+  {
+   "round": "5. umferð",
+   "name": "Gissur Ágústsson",
+   "team": "Blues",
+   "playhcp": 21,
+   "points": 21
+  },
+  {
+   "round": "3. umferð",
+   "name": "Pétur Jóhannsson",
+   "team": "Reds",
+   "playhcp": 18,
+   "points": 28
+  },
+  {
+   "round": "1. umferð",
+   "name": "Ægir Jóhannsson",
+   "team": "Blues",
+   "playhcp": 13,
+   "points": 35
+  },
+  {
+   "round": "1. umferð",
+   "name": "Magnus Karlsson",
+   "team": "Reds",
+   "playhcp": 13,
+   "points": 38
+  },
+  {
+   "round": "2. umferð",
+   "name": "Ægir Jóhannsson",
+   "team": "Blues",
+   "playhcp": 13,
+   "points": 31
+  },
+  {
+   "round": "3. umferð",
+   "name": "Asgeir Olafur Olafsson",
+   "team": "Reds",
+   "playhcp": 18,
+   "points": 28
+  },
+  {
+   "round": "4. umferð",
+   "name": "Pétur Jóhannsson",
+   "team": "Reds",
+   "playhcp": 18,
+   "points": 32
+  },
+  {
+   "round": "1. umferð",
+   "name": "Pétur Jóhannsson",
+   "team": "Reds",
+   "playhcp": 18,
+   "points": 22
+  },
+  {
+   "round": "1. umferð",
+   "name": "Þórður Guðlaugsson",
+   "team": "Blues",
+   "playhcp": 15,
+   "points": 28
+  },
+  {
+   "round": "5. umferð",
+   "name": "Sturla Guðlaugsson",
+   "team": "Reds",
+   "playhcp": 27,
+   "points": 31
+  },
+  {
+   "round": "1. umferð",
+   "name": "Ólafur Dór Baldursson",
+   "team": "Blues",
+   "playhcp": 22,
+   "points": 35
+  },
+  {
+   "round": "6. umferð",
+   "name": "Asgeir Olafur Olafsson",
+   "team": "Reds",
+   "playhcp": 18,
+   "points": 34
+  },
+  {
+   "round": "3. umferð",
+   "name": "Ólafur Dór Baldursson",
+   "team": "Blues",
+   "playhcp": 22,
+   "points": 34
+  },
+  {
+   "round": "3. umferð",
+   "name": "Ragnar Már Valsson",
+   "team": "Blues",
+   "playhcp": 11,
+   "points": 28
+  },
+  {
+   "round": "6. umferð",
+   "name": "Ólafur Arnar Friðriksson",
+   "team": "Reds",
+   "playhcp": 16,
+   "points": 38
+  },
+  {
+   "round": "1. umferð",
+   "name": "Ragnar Már Valsson",
+   "team": "Blues",
+   "playhcp": 11,
+   "points": 23
+  },
+  {
+   "round": "2. umferð",
+   "name": "Gissur Ágústsson",
+   "team": "Blues",
+   "playhcp": 21,
+   "points": 34
+  },
+  {
+   "round": "5. umferð",
+   "name": "Ólafur Arnar Friðriksson",
+   "team": "Reds",
+   "playhcp": 16,
+   "points": 35
+  },
+  {
+   "round": "3. umferð",
+   "name": "Magnus Karlsson",
+   "team": "Reds",
+   "playhcp": 13,
+   "points": 37
+  },
+  {
+   "round": "2. umferð",
+   "name": "Ólafur Arnar Friðriksson",
+   "team": "Reds",
+   "playhcp": 16,
+   "points": 34
+  },
+  {
+   "round": "1. umferð",
+   "name": "Sturla Guðlaugsson",
+   "team": "Reds",
+   "playhcp": 27,
+   "points": 35
+  },
+  {
+   "round": "3. umferð",
+   "name": "Gissur Ágústsson",
+   "team": "Blues",
+   "playhcp": 21,
+   "points": 21
+  },
+  {
+   "round": "3. umferð",
+   "name": "Ægir Jóhannsson",
+   "team": "Blues",
+   "playhcp": 13,
+   "points": 26
+  },
+  {
+   "round": "4. umferð",
+   "name": "Gissur Ágústsson",
+   "team": "Blues",
+   "playhcp": 21,
+   "points": 27
+  },
+  {
+   "round": "4. umferð",
+   "name": "Ellert Stefánsson",
+   "team": "Blues",
+   "playhcp": 13,
+   "points": 29
+  },
+  {
+   "round": "3. umferð",
+   "name": "James Hay",
+   "team": "Reds",
+   "playhcp": 4,
+   "points": 33
+  },
+  {
+   "round": "5. umferð",
+   "name": "Ólafur Dór Baldursson",
+   "team": "Blues",
+   "playhcp": 22,
+   "points": 31
+  },
+  {
+   "round": "2. umferð",
+   "name": "Asgeir Olafur Olafsson",
+   "team": "Reds",
+   "playhcp": 18,
+   "points": 25
+  },
+  {
+   "round": "4. umferð",
+   "name": "Ólafur Arnar Friðriksson",
+   "team": "Reds",
+   "playhcp": 16,
+   "points": 37
+  },
+  {
+   "round": "2. umferð",
+   "name": "Pétur Jóhannsson",
+   "team": "Reds",
+   "playhcp": 18,
+   "points": 29
+  },
+  {
+   "round": "3. umferð",
+   "name": "Sturla Guðlaugsson",
+   "team": "Reds",
+   "playhcp": 27,
+   "points": 32
+  },
+  {
+   "round": "6. umferð",
+   "name": "Ægir Jóhannsson",
+   "team": "Blues",
+   "playhcp": 13,
+   "points": 31
+  },
+  {
+   "round": "5. umferð",
+   "name": "Pétur Jóhannsson",
+   "team": "Reds",
+   "playhcp": 18,
+   "points": 19
+  },
+  {
+   "round": "5. umferð",
+   "name": "James Hay",
+   "team": "Reds",
+   "playhcp": 4,
+   "points": 30
+  },
+  {
+   "round": "4. umferð",
+   "name": "Sturla Guðlaugsson",
+   "team": "Reds",
+   "playhcp": 27,
+   "points": 32
+  },
+  {
+   "round": "6. umferð",
+   "name": "Þórður Guðlaugsson",
+   "team": "Blues",
+   "playhcp": 15,
+   "points": 30
+  },
+  {
+   "round": "1. umferð",
+   "name": "Ellert Stefánsson",
+   "team": "Blues",
+   "playhcp": 13,
+   "points": 34
+  },
+  {
+   "round": "6. umferð",
+   "name": "Ragnar Már Valsson",
+   "team": "Blues",
+   "playhcp": 11,
+   "points": 34
+  },
+  {
+   "round": "3. umferð",
+   "name": "Þórður Guðlaugsson",
+   "team": "Blues",
+   "playhcp": 15,
+   "points": 30
+  },
+  {
+   "round": "2. umferð",
+   "name": "Ólafur Dór Baldursson",
+   "team": "Blues",
+   "playhcp": 22,
+   "points": 38
+  },
+  {
+   "round": "6. umferð",
+   "name": "Sturla Guðlaugsson",
+   "team": "Reds",
+   "playhcp": 27,
+   "points": 36
+  },
+  {
+   "round": "2. umferð",
+   "name": "Ellert Stefánsson",
+   "team": "Blues",
+   "playhcp": 13,
+   "points": 36
+  },
+  {
+   "round": "4. umferð",
+   "name": "Asgeir Olafur Olafsson",
+   "team": "Reds",
+   "playhcp": 18,
+   "points": 31
+  },
+  {
+   "round": "4. umferð",
+   "name": "James Hay",
+   "team": "Reds",
+   "playhcp": 4,
+   "points": 34
+  }
+ ],
+ "plannedMatches": 30
+}
