@@ -59,8 +59,9 @@ body { background: var(--bg); }
 .card { border: 0; border-top: 3px solid var(--gold); box-shadow: 0 6px 20px rgba(11,31,77,.08); border-radius: 10px; }
 h2 { font-family: Georgia, "Times New Roman", serif; text-transform: uppercase; letter-spacing: .08em; font-size: 16px; color: var(--navy); padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 @media (prefers-color-scheme: dark) { h2 { color: var(--gold2); } }
-th { background: var(--navy); color: #fff; border-bottom: 0; text-transform: uppercase; letter-spacing: .04em; font-size: 11px; }
-th:first-child { border-top-left-radius: 6px; } th:last-child { border-top-right-radius: 6px; }
+.tw thead th { background: var(--navy); color: #fff; border-bottom: 0; text-transform: uppercase; letter-spacing: .04em; font-size: 11px; }
+.tw thead th:first-child { border-top-left-radius: 6px; } .tw thead th:last-child { border-top-right-radius: 6px; }
+.sc-table th { color: var(--fg); }
 tbody tr:nth-child(even) td { background: rgba(11,31,77,.025); }
 .scorecard-board { padding: 0; overflow: hidden; }
 .score { grid-template-columns: 1fr auto 1fr; gap: 0; }
@@ -75,6 +76,16 @@ tbody tr:nth-child(even) td { background: rgba(11,31,77,.025); }
 .mid { background: var(--gold); }
 .story h3 { font-family: Georgia, serif; color: var(--navy); } @media (prefers-color-scheme: dark) { .story h3 { color: var(--gold2); } }
 footer { padding-bottom: 8px; }
+/* Festir dálkar: sæti + nafn haldast sýnileg þegar skrunað er til hliðar */
+.wrap .sc-wrap, .wrap .sc-cell, #eclectic { --sc-bg: var(--panel); }
+table.stk th:nth-child(1), table.stk td:nth-child(1) { position: sticky; left: 0; z-index: 1; background: var(--panel); width: 40px; min-width: 40px; max-width: 40px; }
+table.stk th:nth-child(2), table.stk td:nth-child(2) { position: sticky; left: 40px; z-index: 1; background: var(--panel); white-space: nowrap; box-shadow: 4px 0 6px -4px rgba(0,0,0,.25); }
+table.stk1 th:nth-child(1), table.stk1 td:nth-child(1) { position: sticky; left: 0; z-index: 1; background: var(--panel); white-space: nowrap; box-shadow: 4px 0 6px -4px rgba(0,0,0,.25); }
+table.stk thead th:nth-child(-n+2), table.stk1 thead th:nth-child(1) { background: var(--navy); }
+@media (max-width: 700px) { table.stk td:nth-child(2) { white-space: normal; min-width: 110px; max-width: 130px; } .sc-table tr > th:first-child { white-space: normal; min-width: 92px; max-width: 120px; } }
+@media (max-width: 700px) { table.mtab th:nth-child(2), table.mtab tr.sc-row td:nth-child(2) { display: none; } table.mtab { font-size: 13px; } }
+table.stk td.sc-cell, table.stk1 td.sc-cell { position: static; width: auto; max-width: none; box-shadow: none; white-space: normal; }
+
 </style>
 <link rel="stylesheet" href="nav.css">
 <link rel="icon" href="crest.svg">
@@ -110,7 +121,7 @@ footer { padding-bottom: 8px; }
     <h2>Þróun stiga eftir umferðum</h2>
     <div class="legend"><span><span class="dot" style="background:var(--red)"></span>Team Reds</span><span><span class="dot" style="background:var(--blue)"></span>Team Blues</span></div>
     <div class="chart" id="chart"></div>
-    <div class="tw"><table>
+    <div class="tw"><table class="stk1">
       <thead><tr><th>Umferð</th><th>Leikform</th><th class="num">Reds</th><th class="num">Blues</th><th class="num">Staða</th></tr></thead>
       <tbody id="rounds"></tbody>
     </table></div>
@@ -118,7 +129,7 @@ footer { padding-bottom: 8px; }
 
   <section class="card">
     <h2>Stigatafla einstaklinga</h2>
-    <div class="tw"><table>
+    <div class="tw"><table class="stk">
       <thead><tr><th>Sæti</th><th>Leikmaður</th><th class="num">Forgj.</th><th class="num">Leikir</th><th class="num">S</th><th class="num">J</th><th class="num">T</th><th class="num">Stig</th></tr></thead>
       <tbody id="players"></tbody>
     </table></div>
@@ -128,7 +139,7 @@ footer { padding-bottom: 8px; }
   <section class="card">
     <h2>Punktakeppni</h2>
     <p class="note" style="margin:0 0 10px">Sér einstaklingskeppni í Stableford-punktum (nettó, full leikforgjöf), óháð holukeppninni. 8 bestu hringirnir telja og ráða röðinni (yfirstrikaðir telja ekki). Heild er summa allra hringja. Dálkarnir eru í tímaröð: U = Ryder-umferð að morgni, Inv = Invitational-hringur eftir hádegi sama dag. *Inv6 (The Last Dance) er sýndur og í heildinni en telur ekki í 8 bestu.</p>
-    <div class="tw"><table>
+    <div class="tw"><table class="stk">
       <thead><tr id="sfhead"><th>Sæti</th><th>Leikmaður</th><th class="num">Lforgj.</th></tr></thead>
       <tbody id="sfrows"></tbody>
     </table></div>
@@ -143,7 +154,7 @@ footer { padding-bottom: 8px; }
     <h2>Leikir</h2>
     <p class="note" style="margin:0 0 10px">Smelltu á leik til að sjá skorkortið.</p>
     <div class="filters" id="filters"></div>
-    <div class="tw"><table>
+    <div class="tw"><table class="mtab">
       <thead><tr><th>Umferð</th><th>Leikform</th><th>Team Reds</th><th>Team Blues</th><th>Úrslit</th><th></th></tr></thead>
       <tbody id="matches"></tbody>
     </table></div>
@@ -245,7 +256,7 @@ function render(D) {
         detail = document.createElement('tr');
         const td = el('td', null, 'sc-cell'); td.colSpan = 6; detail.append(td);
         tr.after(detail); chev.textContent = '▾';
-        const box = document.createElement('div'); box.style.setProperty('--sc-line', 'var(--line)'); box.style.setProperty('--sc-muted', 'var(--muted)'); box.style.setProperty('--sc-tot', 'rgba(127,127,127,.08)');
+        const box = document.createElement('div'); box.className = 'sc-nest'; box.style.width = tr.closest('.tw').clientWidth + 'px'; box.style.setProperty('--sc-line', 'var(--line)'); box.style.setProperty('--sc-muted', 'var(--muted)'); box.style.setProperty('--sc-tot', 'rgba(127,127,127,.08)');
         td.append(box);
         rcScorecard(box, m, D.cards || [], D.course, { Reds: RED, Blues: BLUE });
       };

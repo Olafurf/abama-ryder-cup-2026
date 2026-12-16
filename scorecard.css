@@ -22,3 +22,8 @@
 .sc-bestrow th, .sc-bestrow td { border-top: 2px solid var(--sc-muted); font-weight: 600; }
 .sc-phead { margin: 6px 0 2px; font-size: 13px; }
 .sc-chev { color: var(--sc-muted); font-weight: 400; }
+/* Festur fyrsti dálkur (nafn/lína) þegar skrunað er til hliðar */
+.sc-table tr > th:first-child { position: sticky; left: 0; z-index: 1; background: var(--sc-bg, #fff); box-shadow: 4px 0 6px -4px rgba(0,0,0,.25); }
+.sc-table tr.sc-head > th:first-child { background: #0f7a3d; }
+@media (prefers-color-scheme: dark) { .sc-table tr > th:first-child { background: var(--sc-bg, #1c1d20); } .sc-table tr.sc-head > th:first-child { background: #0f7a3d; } }
+.sc-nest { position: sticky; left: 0; max-width: 100%; }

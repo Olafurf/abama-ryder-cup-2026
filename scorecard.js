@@ -118,7 +118,8 @@ function rcEclectic(box, cards, players, course, colors) {
       if (open) { open.remove(); open = null; tr.querySelector('.sc-chev').textContent = ' ▸'; return; }
       tr.querySelector('.sc-chev').textContent = ' ▾';
       open = document.createElement('tr'); const td = mk('td'); td.colSpan = 24; td.style.textAlign = 'left'; open.append(td); tr.after(open);
-      rcPlayerCard(td, r, course, colors[r.team]);
+      const nest = mk('div', null, 'sc-nest'); nest.style.width = wrap.clientWidth + 'px'; td.append(nest);
+      rcPlayerCard(nest, r, course, colors[r.team]);
     };
   }
   wrap.append(t); box.append(wrap);
