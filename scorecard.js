@@ -7,7 +7,7 @@ function rcScorecard(box, m, cards, course, colors) {
   const players = [];
   for (const [team, names] of sides) for (const n of names) {
     const c = cards.find((c) => c.round === m.round && c.name === n);
-    if (c) players.push({ team, name: n, hcp: Number(c.playhcp), scores: c.scores });
+    if (c) { let sc = c.scores; if (typeof sc === 'string') { try { sc = JSON.parse(sc); } catch (e) { sc = []; } } players.push({ team, name: n, hcp: Number(c.playhcp), scores: Array.isArray(sc) ? sc : [] }); }
   }
   box.replaceChildren();
   if (players.length < 2) { box.append(mk('p', 'Skorkort vantar fyrir þennan leik.', 'sc-note')); return; }
