@@ -84,7 +84,7 @@ footer { color:var(--muted); font-size:12px; text-align:center; }
 
   <section class="card">
     <h2>Punktakeppni</h2>
-    <p class="note" style="margin:0 0 10px">Sér einstaklingskeppni í Stableford-punktum (nettó, full leikforgjöf), óháð holukeppninni. Allir hringir telja: U1–U6 eru Ryder-umferðirnar og Inv1, Inv2… hringirnir í Abama Invitational.</p>
+    <p class="note" style="margin:0 0 10px">Sér einstaklingskeppni í Stableford-punktum (nettó, full leikforgjöf), óháð holukeppninni. 8 bestu hringirnir telja (yfirstrikaðir telja ekki). U1–U6 eru Ryder-umferðirnar og Inv1–Inv6 hringirnir í Abama Invitational.</p>
     <div class="tw"><table>
       <thead><tr id="sfhead"><th>Sæti</th><th>Leikmaður</th><th class="num">Lforgj.</th></tr></thead>
       <tbody id="sfrows"></tbody>
@@ -209,19 +209,25 @@ function render(D) {
     const r = sb.get(s.name) || { name: s.name, team: s.team, playhcp: s.playhcp, u: {}, total: 0, best: 0 };
     r.u[n] = s.points; r.total += s.points; r.best = Math.max(r.best, s.points); sb.set(s.name, r);
   }
+  const COUNT = D.stablefordCount || 8;
+  for (const r of sb.values()) {
+    const ks = Object.keys(r.u).map(Number).sort((a, b) => r.u[b] - r.u[a] || a - b).slice(0, COUNT);
+    r.counted = new Set(ks); r.top = ks.reduce((t, k) => t + r.u[k], 0);
+  }
   const sh = document.getElementById('sfhead');
   for (let n = 1; n <= maxR; n++) sh.append(el('th', lab[n] || 'U' + n, 'num'));
-  sh.append(el('th', 'Besti', 'num'), el('th', 'Alls', 'num'));
+  sh.append(el('th', 'Allir', 'num'), el('th', COUNT + ' bestu', 'num'));
   const sfb = document.getElementById('sfrows');
   let srank = 0, sprev = null;
-  [...sb.values()].sort((a, b) => b.total - a.total || b.best - a.best || a.name.localeCompare(b.name, 'is')).forEach((p, i) => {
-    if (sprev === null || p.total !== sprev) { srank = i + 1; sprev = p.total; }
+  [...sb.values()].sort((a, b) => b.top - a.top || b.total - a.total || a.name.localeCompare(b.name, 'is')).forEach((p, i) => {
+    if (sprev === null || p.top !== sprev) { srank = i + 1; sprev = p.top; }
     const tr = sfb.insertRow();
     const nm = el('td'); const dot = el('span', null, 'dot'); dot.style.background = p.team === 'Reds' ? RED : BLUE; nm.append(dot, document.createTextNode(p.name));
     tr.append(el('td', srank), nm, el('td', p.playhcp, 'num'));
-    for (let n = 1; n <= maxR; n++) { const c = el('td', p.u[n] ?? '–', 'num'); if (p.u[n] === p.best) c.style.fontWeight = '600'; tr.append(c); }
-    const tc = el('td', p.total, 'num'); tc.style.fontWeight = '700';
-    tr.append(el('td', p.best, 'num'), tc);
+    for (let n = 1; n <= maxR; n++) { const c = el('td', p.u[n] ?? '–', 'num'); if (p.u[n] != null && !p.counted.has(n)) { c.style.color = 'var(--muted)'; c.style.textDecoration = 'line-through'; c.title = 'Telur ekki'; } tr.append(c); }
+    const tc = el('td', p.top, 'num'); tc.style.fontWeight = '700';
+    const ta = el('td', p.total, 'num'); ta.style.color = 'var(--muted)';
+    tr.append(ta, tc);
   });
   rcEclectic(document.getElementById('eclectic'), D.cards || [], D.players, D.course, { Reds: RED, Blues: BLUE });
 }
