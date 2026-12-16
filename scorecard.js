@@ -78,7 +78,7 @@ function rcEclectic(box, cards, players, course, colors) {
     let sc = c.scores; if (typeof sc === 'string') { try { sc = JSON.parse(sc); } catch (e) { sc = []; } }
     if (!Array.isArray(sc)) continue;
     const r = by.get(c.name) || { name: c.name, hcp: Number(c.playhcp), best: Array(18).fill(null), rounds: 0, list: [] };
-    r.rounds++; r.list.push({ round: c.round, scores: sc }); r.hcp = Number(c.playhcp);
+    r.rounds++; r.list.push({ round: c.round, label: c.label, scores: sc }); r.hcp = Number(c.playhcp);
     sc.forEach((x, i) => { if (x != null && (r.best[i] == null || x < r.best[i])) r.best[i] = x; });
     by.set(c.name, r);
   }
@@ -150,7 +150,7 @@ function rcPlayerCard(box, r, course, color) {
   line('Par', (i) => PAR[i], (s, e) => sum(PAR, s, e), '', 'sc-sub');
   line('Forgj.', (i) => SI[i], () => '', '', 'sc-sub');
   const list = [...r.list].sort((a, b) => parseInt(a.round, 10) - parseInt(b.round, 10));
-  for (const c of list) line('U' + (parseInt(c.round, 10) || c.round), g(c.scores, true), tot(c.scores), pts(c.scores));
+  for (const c of list) line(c.label || ('U' + (parseInt(c.round, 10) || c.round)), g(c.scores, true), tot(c.scores), pts(c.scores));
   line('Best', g(r.best, false), tot(r.best), mk('b', String(pts(r.best))), 'sc-bestrow');
   const head = mk('div', null, 'sc-phead'); const d = mk('span', null, 'sc-dot'); d.style.background = color || 'gray';
   head.append(d, mk('b', r.name), document.createTextNode(` · leikforgjöf ${r.hcp} · ${list.length} hringir`));

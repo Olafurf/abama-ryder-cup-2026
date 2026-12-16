@@ -84,7 +84,7 @@ footer { color:var(--muted); font-size:12px; text-align:center; }
 
   <section class="card">
     <h2>Punktakeppni</h2>
-    <p class="note" style="margin:0 0 10px">Sér einstaklingskeppni í Stableford-punktum (nettó, full leikforgjöf), óháð holukeppninni. Allir hringir telja.</p>
+    <p class="note" style="margin:0 0 10px">Sér einstaklingskeppni í Stableford-punktum (nettó, full leikforgjöf), óháð holukeppninni. Allir hringir telja: U1–U6 eru Ryder-umferðirnar og Inv1, Inv2… hringirnir í Abama Invitational.</p>
     <div class="tw"><table>
       <thead><tr id="sfhead"><th>Sæti</th><th>Leikmaður</th><th class="num">Lforgj.</th></tr></thead>
       <tbody id="sfrows"></tbody>
@@ -203,14 +203,14 @@ function render(D) {
   }
   drawMatches();
   // punktakeppni
-  const sb = new Map(); let maxR = 0;
+  const sb = new Map(); let maxR = 0; const lab = {};
   for (const s of D.stableford) {
-    const n = parseInt(s.round, 10); maxR = Math.max(maxR, n);
+    const n = parseInt(s.round, 10); maxR = Math.max(maxR, n); if (s.label) lab[n] = s.label;
     const r = sb.get(s.name) || { name: s.name, team: s.team, playhcp: s.playhcp, u: {}, total: 0, best: 0 };
     r.u[n] = s.points; r.total += s.points; r.best = Math.max(r.best, s.points); sb.set(s.name, r);
   }
   const sh = document.getElementById('sfhead');
-  for (let n = 1; n <= maxR; n++) sh.append(el('th', 'U' + n, 'num'));
+  for (let n = 1; n <= maxR; n++) sh.append(el('th', lab[n] || 'U' + n, 'num'));
   sh.append(el('th', 'Besti', 'num'), el('th', 'Alls', 'num'));
   const sfb = document.getElementById('sfrows');
   let srank = 0, sprev = null;
