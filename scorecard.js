@@ -87,7 +87,7 @@ function rcEclectic(box, cards, players, course, colors) {
     const pts = r.best.reduce((t, x, i) => t + (x == null ? 0 : Math.max(0, 2 + PAR[i] + st(r.hcp, i) - x)), 0);
     const gross = r.best.some((x) => x == null) ? null : sum(r.best, 0, 18);
     return { ...r, pts, gross, team: teamOf.get(r.name) };
-  }).sort((a, b) => b.pts - a.pts || (a.gross ?? 999) - (b.gross ?? 999));
+  }).sort((a, b) => (a.gross ?? 999) - (b.gross ?? 999) || b.pts - a.pts);
   box.replaceChildren();
   if (!rows.length) { box.append(mk('p', 'Engin skorkort komin.', 'sc-note')); return; }
   const wrap = mk('div', null, 'sc-wrap'); const t = mk('table', null, 'sc-table');
@@ -122,7 +122,7 @@ function rcEclectic(box, cards, players, course, colors) {
     };
   }
   wrap.append(t); box.append(wrap);
-  box.append(mk('p', `Besta högg hvers leikmanns á hverri holu úr öllum ${Math.max(...rows.map((r) => r.rounds))} hringjunum. Punktar eru Stableford með fullri leikforgjöf; röðun eftir punktum.`, 'sc-note'));
+  box.append(mk('p', `Besta högg hvers leikmanns á hverri holu úr öllum ${Math.max(...rows.map((r) => r.rounds))} hringjunum. Raðað eftir fæstum höggum án forgjafar. Punktar eru Stableford með fullri leikforgjöf.`, 'sc-note'));
 }
 
 // Skorkort eins leikmanns: allir hringir og besta skor á holu.
