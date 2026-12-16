@@ -43,19 +43,54 @@ footer { color:var(--muted); font-size:12px; text-align:center; }
 .sc-wrap { --sc-line: var(--line); --sc-muted: var(--muted); --sc-tot: rgba(127,127,127,.08); }
 .sc-cell { padding: 4px 0 12px; background: transparent; }
 .chev { color: var(--muted); font-size: 12px; }
+
+/* ---- Ryder-þema ---- */
+:root { --navy:#0b1f4d; --navy2:#132c66; --gold:#c9a24a; --gold2:#f3d98b; --red:#c8102e; --blue:#1f4fbf; --bg:#eef1f7; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0a1330; --panel:#111c3d; --line:#22305a; --fg:#eef2fa; --muted:#a6b0c8; --red:#e5384f; --blue:#5b82f0; } }
+body { background: var(--bg); }
+.hero { position: relative; overflow: hidden; color: #fff; text-align: center; padding: 36px 16px 96px; background: radial-gradient(ellipse at 50% 0%, #1d3d8f 0%, var(--navy) 60%, #061331 100%); }
+.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 70px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 70' preserveAspectRatio='none'%3E%3Cpath d='M0 70 L0 52 L260 40 L470 30 L560 8 L600 0 L640 8 L730 30 L940 40 L1200 50 L1200 70 Z' fill='%23132c66'/%3E%3Cpath d='M585 10 L600 0 L615 10 L606 9 L600 14 L594 9 Z' fill='%23ffffff' opacity='.7'/%3E%3C/svg%3E") bottom/100% 100% no-repeat; }
+.hero img.crest { width: 132px; height: auto; filter: drop-shadow(0 8px 18px rgba(0,0,0,.45)); }
+.hero .kicker { margin: 14px 0 4px; font: 600 12px/1 -apple-system, "Segoe UI", sans-serif; letter-spacing: .32em; color: var(--gold2); text-transform: uppercase; }
+.hero h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: clamp(28px, 6vw, 46px); letter-spacing: .06em; text-transform: uppercase; margin: 0; color: #fff; }
+.hero h1 span { color: var(--gold2); }
+.hero .sub { color: #cfd8ee; margin: 10px auto 0; max-width: 640px; position: relative; z-index: 1; }
+.wrap { margin-top: -36px; position: relative; z-index: 2; }
+.card { border: 0; border-top: 3px solid var(--gold); box-shadow: 0 6px 20px rgba(11,31,77,.08); border-radius: 10px; }
+h2 { font-family: Georgia, "Times New Roman", serif; text-transform: uppercase; letter-spacing: .08em; font-size: 16px; color: var(--navy); padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+@media (prefers-color-scheme: dark) { h2 { color: var(--gold2); } }
+th { background: var(--navy); color: #fff; border-bottom: 0; text-transform: uppercase; letter-spacing: .04em; font-size: 11px; }
+th:first-child { border-top-left-radius: 6px; } th:last-child { border-top-right-radius: 6px; }
+tbody tr:nth-child(even) td { background: rgba(11,31,77,.025); }
+.scorecard-board { padding: 0; overflow: hidden; }
+.score { grid-template-columns: 1fr auto 1fr; gap: 0; }
+.score > div:first-child { background: linear-gradient(135deg, #e01a3a, var(--red)); color: #fff; padding: 22px 12px; }
+.score > div:last-child { background: linear-gradient(225deg, #2f66e0, var(--blue)); color: #fff; padding: 22px 12px; }
+.score > div:first-child *, .score > div:last-child * { color: #fff !important; }
+.score .tname { text-transform: uppercase; letter-spacing: .14em; font-size: 14px; opacity: .95; }
+.score .big { font-weight: 700; font-size: 72px; text-shadow: 0 2px 8px rgba(0,0,0,.25); }
+.score > .note { background: var(--navy); color: var(--gold2); padding: 0 18px; align-self: stretch; display: flex; align-items: center; font: 700 12px/1 Georgia, serif; letter-spacing: .2em; text-transform: uppercase; margin: 0; }
+.scorecard-board .track, .scorecard-board > .note { margin-left: 20px; margin-right: 20px; }
+.scorecard-board > .note:last-child { margin-bottom: 18px; }
+.mid { background: var(--gold); }
+.story h3 { font-family: Georgia, serif; color: var(--navy); } @media (prefers-color-scheme: dark) { .story h3 { color: var(--gold2); } }
+footer { padding-bottom: 8px; }
 </style>
 <link rel="stylesheet" href="nav.css">
+<link rel="icon" href="crest.svg">
 <link rel="stylesheet" href="scorecard.css">
 </head>
 <body>
 <nav class="topnav" id="topnav"></nav>
+<header class="hero">
+  <img class="crest" src="crest.svg" alt="">
+  <p class="kicker">Abama Golf · Tenerife · Spánn</p>
+  <h1 id="title">Abama Ryder Cup <span>2026</span></h1>
+  <p class="sub" id="lead">Hleð…</p>
+</header>
 <div class="wrap">
-  <header>
-    <h1>Abama Ryder Cup 2026</h1>
-    <p class="sub" id="lead">Hleð…</p>
-  </header>
 
-  <section class="card">
+  <section class="card scorecard-board">
     <div class="score">
       <div><div class="tname r">Team Reds</div><div class="big r" id="redpts">–</div></div>
       <div class="note">stig</div>
@@ -126,7 +161,7 @@ const RED = 'var(--red)', BLUE = 'var(--blue)';
 
 const MOT = new URLSearchParams(location.search).get('mot') || 'abama-ryder-2026';
 fetch('motarodir.json').then((r) => r.json()).then((list) => rcNav(list, MOT)).catch(() => {});
-fetch(`mot/${encodeURIComponent(MOT)}/data.json`).then((r) => r.json()).then((D) => { if (D.title) { document.querySelector('h1').textContent = D.title; document.title = D.title; } render(D); }).catch(() => { document.getElementById('lead').textContent = 'Ekki tókst að sækja gögnin.'; });
+fetch(`mot/${encodeURIComponent(MOT)}/data.json`).then((r) => r.json()).then((D) => { if (D.title) { const h = document.getElementById('title'), m = D.title.match(/^(.*\S)\s+(\d{4})$/); if (m) { const sp = document.createElement('span'); sp.textContent = m[2]; h.replaceChildren(m[1] + ' ', sp); } else h.textContent = D.title; document.title = D.title; } render(D); }).catch(() => { document.getElementById('lead').textContent = 'Ekki tókst að sækja gögnin.'; });
 
 function render(D) {
   const M = D.matches.filter((m) => m.status === 'Lokið');

@@ -2,3 +2,8 @@
 .topnav a.home { color: var(--fg); text-decoration: none; font-weight: 600; }
 .topnav select { font: inherit; padding: 4px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); max-width: 100%; }
 .topnav .spacer { flex: 1; }
+
+/* Ryder-þema */
+.topnav { background: #061331; border-bottom: 2px solid #c9a24a; color: #fff; }
+.topnav a.home { color: #fff; letter-spacing: .04em; }
+.topnav select { background: #0b1f4d; color: #fff; border-color: #c9a24a; }
