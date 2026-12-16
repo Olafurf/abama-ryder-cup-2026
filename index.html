@@ -3,227 +3,67 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Abama Ryder Cup 2026 – Team Reds gegn Team Blues</title>
+<title>Golfmótaraðir</title>
 <style>
-:root { --red:#c8102e; --blue:#2f5bd3; --fg:#1d1d1f; --muted:#6e6e73; --bg:#f5f5f7; --panel:#fff; --line:#e3e3e8; }
-@media (prefers-color-scheme: dark) { :root { --fg:#f2f2f2; --muted:#a1a1a6; --bg:#111214; --panel:#1c1d20; --line:#2e2f33; --blue:#5b82f0; --red:#e5384f; } }
+:root { --red:#c8102e; --blue:#2f5bd3; --fg:#1d1d1f; --muted:#6e6e73; --bg:#f5f5f7; --panel:#fff; --line:#e3e3e8; --green:#0f7a3d; }
+@media (prefers-color-scheme: dark) { :root { --fg:#f2f2f2; --muted:#a1a1a6; --bg:#111214; --panel:#1c1d20; --line:#2e2f33; } }
 * { box-sizing: border-box; }
 body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--fg); }
 .wrap { max-width: 920px; margin: 0 auto; padding: 24px 16px 48px; display:flex; flex-direction:column; gap:20px; }
-h1 { font-family: Georgia, serif; font-weight:400; font-size: 30px; margin:0; }
+h1 { font-family: Georgia, serif; font-weight:400; font-size: 32px; margin:0; }
 .sub { color:var(--muted); margin:6px 0 0; }
-.card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:20px; }
-h2 { font-size:18px; margin:0 0 12px; font-weight:600; }
-.score { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; text-align:center; gap:12px; }
-.tname { font-weight:600; font-size:18px; }
-.big { font-family: Georgia, serif; font-size:64px; line-height:1; font-variant-numeric:tabular-nums; }
-.r { color:var(--red); } .b { color:var(--blue); }
-.track { position:relative; height:14px; border-radius:7px; background:var(--line); overflow:hidden; margin-top:16px; }
-.fill { position:absolute; top:0; bottom:0; }
-.mid { position:absolute; top:-3px; bottom:-3px; left:calc(50% - 1px); width:2px; background:var(--fg); }
-.note { color:var(--muted); font-size:13px; margin:8px 0 0; }
-.tw { overflow-x:auto; }
-table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; font-size:14px; }
-th { text-align:left; color:var(--muted); font-weight:600; font-size:12px; padding:6px 8px; border-bottom:1px solid var(--line); white-space:nowrap; }
-td { padding:8px; border-bottom:1px solid var(--line); vertical-align:top; }
-.num { text-align:right; }
-.dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; }
-.legend { display:flex; gap:16px; font-size:13px; color:var(--muted); margin-bottom:8px; }
-.chart { position:relative; min-height:260px; }
-.chart text { font-size:12px; fill:var(--muted); }
-.chart .lbl { font-weight:600; }
-.tip { position:absolute; pointer-events:none; background:var(--panel); border:1px solid var(--line); box-shadow:0 4px 12px rgba(0,0,0,.15); border-radius:8px; padding:4px 8px; font-size:12px; white-space:nowrap; }
-.filters { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+.filters { display:flex; gap:8px; flex-wrap:wrap; }
 .filters button { border:1px solid var(--line); background:var(--panel); color:var(--fg); border-radius:16px; padding:4px 12px; font-size:13px; cursor:pointer; }
 .filters button.on { background:var(--fg); color:var(--panel); }
+.grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap:16px; }
+.card { display:flex; flex-direction:column; gap:6px; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px; color:inherit; text-decoration:none; transition: transform .15s, box-shadow .15s; }
+.card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+.card h2 { font-size:19px; margin:0; }
+.meta { color:var(--muted); font-size:13px; }
+.badges { display:flex; gap:6px; flex-wrap:wrap; }
+.badge { font-size:12px; padding:2px 8px; border-radius:10px; border:1px solid var(--line); color:var(--muted); }
+.badge.live { border-color: var(--green); color: var(--green); }
+.ext { color:var(--muted); font-size:12px; margin-top:auto; }
 footer { color:var(--muted); font-size:12px; text-align:center; }
-.sc-wrap { --sc-line: var(--line); --sc-muted: var(--muted); --sc-tot: rgba(127,127,127,.08); }
-.sc-cell { padding: 4px 0 12px; background: transparent; }
-.chev { color: var(--muted); font-size: 12px; }
 </style>
-<link rel="stylesheet" href="scorecard.css">
+<link rel="stylesheet" href="nav.css">
 </head>
 <body>
+<nav class="topnav" id="topnav"></nav>
 <div class="wrap">
   <header>
-    <h1>Abama Ryder Cup 2026</h1>
-    <p class="sub" id="lead">Hleð…</p>
+    <h1>Golfmótaraðir</h1>
+    <p class="sub">Allar mótaraðir, keppnir og golfferðir hópsins á einum stað.</p>
   </header>
-
-  <section class="card">
-    <div class="score">
-      <div><div class="tname r">Team Reds</div><div class="big r" id="redpts">–</div></div>
-      <div class="note">stig</div>
-      <div><div class="tname b">Team Blues</div><div class="big b" id="bluepts">–</div></div>
-    </div>
-    <div class="track" id="bar"></div>
-    <p class="note" id="barnote"></p>
-    <p class="note">Holukeppni með fullri forgjöf. Sigur gefur 1 stig, jafntefli ½. Í betri bolta fá báðir leikmenn sigurliðsins stig. Stableford-punktar samtals: Reds <b id="redsf"></b>, Blues <b id="bluesf"></b>.</p>
-  </section>
-
-  <section class="card">
-    <h2>Þróun stiga eftir umferðum</h2>
-    <div class="legend"><span><span class="dot" style="background:var(--red)"></span>Team Reds</span><span><span class="dot" style="background:var(--blue)"></span>Team Blues</span></div>
-    <div class="chart" id="chart"></div>
-    <div class="tw"><table>
-      <thead><tr><th>Umferð</th><th>Leikform</th><th class="num">Reds</th><th class="num">Blues</th><th class="num">Staða</th></tr></thead>
-      <tbody id="rounds"></tbody>
-    </table></div>
-  </section>
-
-  <section class="card">
-    <h2>Stigatafla einstaklinga</h2>
-    <div class="tw"><table>
-      <thead><tr><th>Sæti</th><th>Leikmaður</th><th class="num">Forgj.</th><th class="num">Leikir</th><th class="num">S</th><th class="num">J</th><th class="num">T</th><th class="num">Stig</th><th class="num">Punktar</th></tr></thead>
-      <tbody id="players"></tbody>
-    </table></div>
-    <p class="note">S = sigrar, J = jafntefli, T = töp. Jöfn stig raðast eftir Stableford-punktum (nettó) úr öllum umferðum.</p>
-  </section>
-
-  <section class="card">
-    <h2>Leikir</h2>
-    <p class="note" style="margin:0 0 10px">Smelltu á leik til að sjá skorkortið.</p>
-    <div class="filters" id="filters"></div>
-    <div class="tw"><table>
-      <thead><tr><th>Umferð</th><th>Leikform</th><th>Team Reds</th><th>Team Blues</th><th>Úrslit</th><th></th></tr></thead>
-      <tbody id="matches"></tbody>
-    </table></div>
-  </section>
-
-  <footer>Abama Golf · Desember 2026</footer>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"><p class="meta">Hleð…</p></div>
+  <footer>Smelltu á mótaröð til að sjá stöðu, leiki og skorkort.</footer>
 </div>
-
-<script src="scorecard.js"></script>
+<script src="nav.js"></script>
 <script>
-const fmt = (p) => { const w = Math.floor(p); const h = p - w >= 0.5; return w === 0 && h ? '½' : (w + (h ? '½' : '')); };
-const el = (tag, txt, cls) => { const e = document.createElement(tag); if (txt != null) e.textContent = txt; if (cls) e.className = cls; return e; };
-const RED = 'var(--red)', BLUE = 'var(--blue)';
-
-fetch('data.json').then((r) => r.json()).then(render).catch(() => { document.getElementById('lead').textContent = 'Ekki tókst að sækja gögnin.'; });
-
-function render(D) {
-  const M = D.matches.filter((m) => m.status === 'Lokið');
-  const tot = { Reds: 0, Blues: 0 };
-  for (const m of M) { if (m.winner === 'Jafnt') { tot.Reds += .5; tot.Blues += .5; } else if (tot[m.winner] != null) tot[m.winner] += 1; }
-  const sfT = { Reds: 0, Blues: 0 };
-  for (const s of D.stableford) sfT[s.team] += s.points;
-  const planned = D.plannedMatches || M.length, win = planned / 2 + .5;
-
-  document.getElementById('redpts').textContent = fmt(tot.Reds);
-  document.getElementById('bluepts').textContent = fmt(tot.Blues);
-  document.getElementById('redsf').textContent = sfT.Reds;
-  document.getElementById('bluesf').textContent = sfT.Blues;
-  const lead = document.getElementById('lead');
-  if (tot.Reds >= win) lead.textContent = `Team Reds unnu keppnina, ${fmt(tot.Reds)} gegn ${fmt(tot.Blues)}.`;
-  else if (tot.Blues >= win) lead.textContent = `Team Blues unnu keppnina, ${fmt(tot.Blues)} gegn ${fmt(tot.Reds)}.`;
-  else { const lead2 = tot.Reds > tot.Blues ? 'Team Reds leiða' : tot.Blues > tot.Reds ? 'Team Blues leiða' : 'Jafnt'; lead.textContent = `${lead2}, ${fmt(tot.Reds)}–${fmt(tot.Blues)}, eftir ${M.length} af ${planned} leikjum.`; }
-  const bar = document.getElementById('bar');
-  const fr = el('div', null, 'fill'); fr.style.left = 0; fr.style.width = tot.Reds / planned * 100 + '%'; fr.style.background = RED;
-  const fb = el('div', null, 'fill'); fb.style.right = 0; fb.style.width = tot.Blues / planned * 100 + '%'; fb.style.background = BLUE;
-  bar.append(fr, fb, el('div', null, 'mid'));
-  document.getElementById('barnote').textContent = `${M.length} af ${planned} leikjum lokið; ${fmt(win)} stig tryggja sigur.`;
-
-  // rounds
-  const byR = new Map();
-  for (const m of M) {
-    if (!byR.has(m.round)) byR.set(m.round, { round: m.round, n: parseInt(m.round, 10), type: m.type, reds: 0, blues: 0 });
-    const r = byR.get(m.round);
-    if (m.winner === 'Reds') r.reds++; else if (m.winner === 'Blues') r.blues++; else if (m.winner === 'Jafnt') { r.reds += .5; r.blues += .5; }
-  }
-  let rc = 0, bc = 0;
-  const rounds = [...byR.values()].sort((a, b) => a.n - b.n).map((r) => { rc += r.reds; bc += r.blues; return { ...r, rc, bc }; });
-  const rt = document.getElementById('rounds');
-  for (const r of rounds) {
-    const tr = rt.insertRow();
-    tr.append(el('td', r.round), el('td', r.type), el('td', fmt(r.reds), 'num'), el('td', fmt(r.blues), 'num'), el('td', `${fmt(r.rc)}–${fmt(r.bc)}`, 'num'));
-  }
-  drawChart(rounds);
-  addEventListener('resize', () => drawChart(rounds));
-
-  // players
-  const P = D.players.map((p) => ({ ...p, played: 0, won: 0, halved: 0, lost: 0, points: 0, sf: 0 }));
-  const by = new Map(P.map((p) => [p.name, p]));
-  for (const s of D.stableford) { const p = by.get(s.name); if (p) p.sf += s.points; }
-  for (const m of M) for (const [side, ns] of [['Reds', [m.reds1, m.reds2]], ['Blues', [m.blues1, m.blues2]]]) for (const n of ns) {
-    const p = n && by.get(n); if (!p) continue; p.played++;
-    if (m.winner === side) { p.won++; p.points++; } else if (m.winner === 'Jafnt') { p.halved++; p.points += .5; } else p.lost++;
-  }
-  P.sort((a, b) => b.points - a.points || b.sf - a.sf || a.name.localeCompare(b.name, 'is'));
-  const pt = document.getElementById('players');
-  let rank = 0, prev = null;
-  P.forEach((p, i) => {
-    if (prev === null || p.points !== prev) { rank = i + 1; prev = p.points; }
-    const tr = pt.insertRow();
-    const nm = el('td'); const dot = el('span', null, 'dot'); dot.style.background = p.team === 'Reds' ? RED : BLUE; nm.append(dot, document.createTextNode(p.name));
-    tr.append(el('td', rank), nm, el('td', Number(p.hcp).toFixed(1), 'num'), el('td', p.played, 'num'), el('td', p.won, 'num'), el('td', p.halved, 'num'), el('td', p.lost, 'num'), el('td', fmt(p.points), 'num'), el('td', p.sf, 'num'));
-  });
-
-  // matches with round filter
-  const fl = document.getElementById('filters');
-  let sel = '';
-  const opts = [['', 'Allar'], ...rounds.map((r) => [r.round, 'U' + r.n])];
-  const btns = opts.map(([v, t]) => { const b = el('button', t); b.onclick = () => { sel = v; drawMatches(); }; fl.append(b); return [v, b]; });
-  function drawMatches() {
-    for (const [v, b] of btns) b.classList.toggle('on', v === sel);
-    const mt = document.getElementById('matches'); mt.replaceChildren();
-    for (const m of M.filter((m) => !sel || m.round === sel)) {
-      const tr = mt.insertRow();
-      const res = el('td'); const dot = el('span', null, 'dot');
-      dot.style.background = m.winner === 'Reds' ? RED : m.winner === 'Blues' ? BLUE : 'var(--muted)';
-      res.append(dot, document.createTextNode(m.winner === 'Jafnt' ? 'Jafnt (AS)' : `${m.winner === 'Reds' ? 'Reds' : 'Blues'} ${m.score}`));
-      const chev = el('td', '▸', 'chev');
-      tr.append(el('td', m.round), el('td', m.type), el('td', [m.reds1, m.reds2].filter(Boolean).join(' & ')), el('td', [m.blues1, m.blues2].filter(Boolean).join(' & ')), res, chev);
-      tr.className = 'sc-row';
-      let detail = null;
-      tr.onclick = () => {
-        if (detail) { detail.remove(); detail = null; chev.textContent = '▸'; return; }
-        detail = document.createElement('tr');
-        const td = el('td', null, 'sc-cell'); td.colSpan = 6; detail.append(td);
-        tr.after(detail); chev.textContent = '▾';
-        const box = document.createElement('div'); box.style.setProperty('--sc-line', 'var(--line)'); box.style.setProperty('--sc-muted', 'var(--muted)'); box.style.setProperty('--sc-tot', 'rgba(127,127,127,.08)');
-        td.append(box);
-        rcScorecard(box, m, D.cards || [], D.course, { Reds: RED, Blues: BLUE });
-      };
+fetch('motarodir.json').then((r) => r.json()).then((list) => {
+  rcNav(list, '');
+  const grid = document.getElementById('grid'), fl = document.getElementById('filters');
+  const kinds = ['Allt', ...new Set(list.map((m) => m.kind))];
+  let sel = 'Allt';
+  const draw = () => {
+    for (const b of fl.children) b.classList.toggle('on', b.textContent === sel);
+    grid.replaceChildren();
+    for (const m of list.filter((m) => sel === 'Allt' || m.kind === sel)) {
+      const a = document.createElement('a'); a.className = 'card'; a.href = m.url;
+      const h = document.createElement('h2'); h.textContent = m.title;
+      const meta = document.createElement('div'); meta.className = 'meta'; meta.textContent = [m.place, m.dates].filter(Boolean).join(' · ');
+      const badges = document.createElement('div'); badges.className = 'badges';
+      for (const [t, c] of [[m.kind], [m.status, m.status === 'Í gangi' ? 'live' : '']]) { if (!t) continue; const s = document.createElement('span'); s.className = 'badge ' + (c || ''); s.textContent = t; badges.append(s); }
+      const p = document.createElement('div'); p.textContent = m.summary || '';
+      a.append(h, meta, badges, p);
+      if (m.external) { const e = document.createElement('div'); e.className = 'ext'; e.textContent = 'Opnast á eigin síðu ↗'; a.append(e); }
+      grid.append(a);
     }
-  }
-  drawMatches();
-}
-
-function drawChart(rows) {
-  const box = document.getElementById('chart'); box.replaceChildren();
-  if (!rows.length) return;
-  const NS = 'http://www.w3.org/2000/svg';
-  const W = Math.max(box.clientWidth, 280), H = 260, m = { t: 22, r: 24, b: 30, l: 34 };
-  const maxY = Math.ceil(Math.max(...rows.map((r) => Math.max(r.rc, r.bc))) / 2) * 2 + 2;
-  const x = (i) => m.l + (rows.length === 1 ? (W - m.l - m.r) / 2 : i * (W - m.l - m.r) / (rows.length - 1) * 0.88 + (W - m.l - m.r) * 0.06);
-  const y = (v) => H - m.b - v / maxY * (H - m.t - m.b);
-  const svg = document.createElementNS(NS, 'svg');
-  svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('role', 'img');
-  svg.setAttribute('aria-label', 'Uppsöfnuð stig: ' + rows.map((r) => `U${r.n} Reds ${fmt(r.rc)}, Blues ${fmt(r.bc)}`).join('; '));
-  const add = (tag, attrs, txt) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (txt != null) e.textContent = txt; svg.append(e); return e; };
-  for (let v = 0; v <= maxY; v += 2) {
-    add('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: 'var(--line)' });
-    add('text', { x: m.l - 8, y: y(v) + 4, 'text-anchor': 'end' }, v);
-  }
-  rows.forEach((r, i) => add('text', { x: x(i), y: H - 8, 'text-anchor': 'middle' }, 'U' + r.n));
-  const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true;
-  for (const [k, col, other] of [['rc', RED, 'bc'], ['bc', BLUE, 'rc']]) {
-    add('path', { d: rows.map((r, i) => (i ? 'L' : 'M') + x(i) + ',' + y(r[k])).join(''), fill: 'none', stroke: col, 'stroke-width': 2.5 });
-    rows.forEach((r, i) => {
-      const c = add('circle', { cx: x(i), cy: y(r[k]), r: 5, fill: col });
-      c.addEventListener('pointerenter', () => {
-        tip.textContent = `${r.round} (${r.type}): Reds ${fmt(r.reds)}, Blues ${fmt(r.blues)} · staða ${fmt(r.rc)}–${fmt(r.bc)}`;
-        tip.hidden = false;
-        tip.style.left = Math.min(Math.max(x(i) - tip.offsetWidth / 2, 0), W - tip.offsetWidth) + 'px';
-        tip.style.top = Math.max(y(r[k]) - 40, 0) + 'px';
-      });
-      c.addEventListener('pointerleave', () => { tip.hidden = true; });
-      const above = r[k] > r[other] || (r[k] === r[other] && k === 'rc');
-      add('text', { x: x(i), y: y(r[k]) + (above ? -9 : 17), 'text-anchor': 'middle', class: 'lbl', style: `fill:${col}` }, fmt(r[k]));
-    });
-  }
-  box.append(svg, tip);
-}
+  };
+  for (const k of kinds) { const b = document.createElement('button'); b.textContent = k; b.onclick = () => { sel = k; draw(); }; fl.append(b); }
+  draw();
+}).catch(() => { document.getElementById('grid').textContent = 'Ekki tókst að sækja lista yfir mótaraðir.'; });
 </script>
 </body>
 </html>

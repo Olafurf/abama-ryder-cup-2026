@@ -1,0 +1,4 @@
+.topnav { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.topnav a.home { color: var(--fg); text-decoration: none; font-weight: 600; }
+.topnav select { font: inherit; padding: 4px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); max-width: 100%; }
+.topnav .spacer { flex: 1; }
