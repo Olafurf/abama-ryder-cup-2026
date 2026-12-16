@@ -37,7 +37,11 @@ td { padding:8px; border-bottom:1px solid var(--line); vertical-align:top; }
 .filters button { border:1px solid var(--line); background:var(--panel); color:var(--fg); border-radius:16px; padding:4px 12px; font-size:13px; cursor:pointer; }
 .filters button.on { background:var(--fg); color:var(--panel); }
 footer { color:var(--muted); font-size:12px; text-align:center; }
+.sc-wrap { --sc-line: var(--line); --sc-muted: var(--muted); --sc-tot: rgba(127,127,127,.08); }
+.sc-cell { padding: 4px 0 12px; background: transparent; }
+.chev { color: var(--muted); font-size: 12px; }
 </style>
+<link rel="stylesheet" href="scorecard.css">
 </head>
 <body>
 <div class="wrap">
@@ -78,9 +82,10 @@ footer { color:var(--muted); font-size:12px; text-align:center; }
 
   <section class="card">
     <h2>Leikir</h2>
+    <p class="note" style="margin:0 0 10px">Smelltu á leik til að sjá skorkortið.</p>
     <div class="filters" id="filters"></div>
     <div class="tw"><table>
-      <thead><tr><th>Umferð</th><th>Leikform</th><th>Team Reds</th><th>Team Blues</th><th>Úrslit</th></tr></thead>
+      <thead><tr><th>Umferð</th><th>Leikform</th><th>Team Reds</th><th>Team Blues</th><th>Úrslit</th><th></th></tr></thead>
       <tbody id="matches"></tbody>
     </table></div>
   </section>
@@ -88,6 +93,7 @@ footer { color:var(--muted); font-size:12px; text-align:center; }
   <footer>Abama Golf · Desember 2026</footer>
 </div>
 
+<script src="scorecard.js"></script>
 <script>
 const fmt = (p) => { const w = Math.floor(p); const h = p - w >= 0.5; return w === 0 && h ? '½' : (w + (h ? '½' : '')); };
 const el = (tag, txt, cls) => { const e = document.createElement(tag); if (txt != null) e.textContent = txt; if (cls) e.className = cls; return e; };
@@ -165,7 +171,19 @@ function render(D) {
       const res = el('td'); const dot = el('span', null, 'dot');
       dot.style.background = m.winner === 'Reds' ? RED : m.winner === 'Blues' ? BLUE : 'var(--muted)';
       res.append(dot, document.createTextNode(m.winner === 'Jafnt' ? 'Jafnt (AS)' : `${m.winner === 'Reds' ? 'Reds' : 'Blues'} ${m.score}`));
-      tr.append(el('td', m.round), el('td', m.type), el('td', [m.reds1, m.reds2].filter(Boolean).join(' & ')), el('td', [m.blues1, m.blues2].filter(Boolean).join(' & ')), res);
+      const chev = el('td', '▸', 'chev');
+      tr.append(el('td', m.round), el('td', m.type), el('td', [m.reds1, m.reds2].filter(Boolean).join(' & ')), el('td', [m.blues1, m.blues2].filter(Boolean).join(' & ')), res, chev);
+      tr.className = 'sc-row';
+      let detail = null;
+      tr.onclick = () => {
+        if (detail) { detail.remove(); detail = null; chev.textContent = '▸'; return; }
+        detail = document.createElement('tr');
+        const td = el('td', null, 'sc-cell'); td.colSpan = 6; detail.append(td);
+        tr.after(detail); chev.textContent = '▾';
+        const box = document.createElement('div'); box.style.setProperty('--sc-line', 'var(--line)'); box.style.setProperty('--sc-muted', 'var(--muted)'); box.style.setProperty('--sc-tot', 'rgba(127,127,127,.08)');
+        td.append(box);
+        rcScorecard(box, m, D.cards || [], D.course, { Reds: RED, Blues: BLUE });
+      };
     }
   }
   drawMatches();
