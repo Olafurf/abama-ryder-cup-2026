@@ -5168,5 +5168,50 @@
  },
  "stablefordExclude": [
   12
- ]
+ ],
+ "stablefordOrder": [
+  1,
+  7,
+  2,
+  8,
+  3,
+  9,
+  4,
+  10,
+  5,
+  11,
+  6,
+  12
+ ],
+ "story": {
+  "title": "Söguágrip: Rauðir gegn Bláum",
+  "intro": "Sex dagar á Abama. Á hverjum morgni var spiluð Ryder-umferð í holukeppni og eftir hádegi hringur í Abama Invitational. Liðin skiptust á að hafa forystuna og ekkert skildi þau að í lokin.",
+  "days": [
+   {
+    "t": "Dagur 1 – jafnt frá fyrsta teig",
+    "x": "Tvímenningurinn um morguninn fór 3–3. James, Magnus og Asgeir unnu fyrir Rauða, en Ellert (4&3 gegn Ólafi Arnari), Þórður og Ólafur Dór svöruðu fyrir Bláa. Eftir hádegi vann Ellert fyrsta Invitational-hringinn með 37 punkta."
+   },
+   {
+    "t": "Dagur 2 – Bláir taka forystuna",
+    "x": "Í betri bolta unnu Bláir tvo leiki af þremur. Þórður og Ellert lögðu Magnús og Ólaf Arnar 2&1, og Gissur og Ólafur Dór unnu Sturlu og Pétur 1UP. James og Asgeir náðu í eina vinning Rauðra. Staðan 4–5 fyrir Bláa. Magnus var bestur eftir hádegi með 36 punkta."
+   },
+   {
+    "t": "Dagur 3 – besti morgunn Rauðra",
+    "x": "Magnus vann Gissur 6&5, stærsta sigur keppninnar, og Asgeir og Ólafur Arnar unnu líka sína leiki. Tveir leikir enduðu jafnir, þar á meðal Sturla gegn Ægi, sem appið skráði sem sigur Rauðra en skorkortið sýndi jafntefli. Ólafur Dór vann James 2&1 fyrir Bláa. Rauðir leiddu 8–7, og Sturla átti 41 punkt eftir hádegi."
+   },
+   {
+    "t": "Dagur 4 – allt jafnt á ný",
+    "x": "Bláir unnu tvo betri bolta leiki af þremur. Ragnar og Ólafur Dór unnu Magnús og Asgeir 3&2, og Þórður og Ægir unnu Sturlu og James 1UP. Ólafur Arnar og Pétur unnu Gissur og Ellert 2&1. Staðan 9–9. Eftir hádegi fór Ólafur Arnar á kostum með 43 punkta."
+   },
+   {
+    "t": "Dagur 5 – Bláir með tveggja vinninga forskot",
+    "x": "Bláir unnu fjóra leiki af sex. Ólafur Dór vann Pétur 5&4, Ragnar vann Magnús 4&2, og Ellert og Þórður bættu við sigrum. Ólafur Arnar og Sturla (5&3 gegn Gissuri) svöruðu fyrir Rauða. Bláir leiddu 13–11 fyrir síðasta daginn. Asgeir og Sturla fengu 38 punkta hvor eftir hádegi."
+   },
+   {
+    "t": "Dagur 6 – Rauðir jafna í lokin",
+    "x": "Rauðir þurftu fjóra sigra af sex og fengu nákvæmlega þá: Ólafur Arnar, James, Sturla og Pétur (4&3) unnu sína leiki. Ellert vann Magnús 2&1 og Ólafur Dór kláraði fullkomna viku með 1UP sigri á Asgeiri, sex sigrar í sex leikjum. Lokastaðan 15–15. Í The Last Dance eftir hádegi fékk Ólafur Dór 44 punkta, besta hring ferðarinnar."
+   }
+  ],
+  "outro": "Ryder-bikarinn endaði með jafntefli, 15–15. Í punktakeppninni, þar sem 8 bestu hringirnir telja, vann Magnus með 287 punkta, einum á undan Ólafi Dór."
+ }
 }

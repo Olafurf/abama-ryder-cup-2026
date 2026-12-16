@@ -36,6 +36,9 @@ td { padding:8px; border-bottom:1px solid var(--line); vertical-align:top; }
 .filters { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
 .filters button { border:1px solid var(--line); background:var(--panel); color:var(--fg); border-radius:16px; padding:4px 12px; font-size:13px; cursor:pointer; }
 .filters button.on { background:var(--fg); color:var(--panel); }
+
+.story p { margin: 0 0 10px; line-height: 1.5; }
+.story h3 { font-size: 15px; margin: 14px 0 4px; }
 footer { color:var(--muted); font-size:12px; text-align:center; }
 .sc-wrap { --sc-line: var(--line); --sc-muted: var(--muted); --sc-tot: rgba(127,127,127,.08); }
 .sc-cell { padding: 4px 0 12px; background: transparent; }
@@ -63,6 +66,11 @@ footer { color:var(--muted); font-size:12px; text-align:center; }
     <p class="note">Holukeppni með fullri forgjöf. Sigur gefur 1 stig, jafntefli ½. Í betri bolta fá báðir leikmenn sigurliðsins stig.</p>
   </section>
 
+  <section class="card" id="storybox" hidden>
+    <h2 id="storytitle">Söguágrip</h2>
+    <div id="story" class="story"></div>
+  </section>
+
   <section class="card">
     <h2>Þróun stiga eftir umferðum</h2>
     <div class="legend"><span><span class="dot" style="background:var(--red)"></span>Team Reds</span><span><span class="dot" style="background:var(--blue)"></span>Team Blues</span></div>
@@ -84,7 +92,7 @@ footer { color:var(--muted); font-size:12px; text-align:center; }
 
   <section class="card">
     <h2>Punktakeppni</h2>
-    <p class="note" style="margin:0 0 10px">Sér einstaklingskeppni í Stableford-punktum (nettó, full leikforgjöf), óháð holukeppninni. 8 bestu hringirnir telja og ráða röðinni (yfirstrikaðir telja ekki). Heild er summa allra hringja. U1–U6 eru Ryder-umferðirnar og Inv1–Inv6 hringirnir í Abama Invitational. *Inv6 (The Last Dance) er sýndur og í heildinni en telur ekki í 8 bestu.</p>
+    <p class="note" style="margin:0 0 10px">Sér einstaklingskeppni í Stableford-punktum (nettó, full leikforgjöf), óháð holukeppninni. 8 bestu hringirnir telja og ráða röðinni (yfirstrikaðir telja ekki). Heild er summa allra hringja. Dálkarnir eru í tímaröð: U = Ryder-umferð að morgni, Inv = Invitational-hringur eftir hádegi sama dag. *Inv6 (The Last Dance) er sýndur og í heildinni en telur ekki í 8 bestu.</p>
     <div class="tw"><table>
       <thead><tr id="sfhead"><th>Sæti</th><th>Leikmaður</th><th class="num">Lforgj.</th></tr></thead>
       <tbody id="sfrows"></tbody>
@@ -154,6 +162,13 @@ function render(D) {
     tr.append(el('td', r.round), el('td', r.type), el('td', fmt(r.reds), 'num'), el('td', fmt(r.blues), 'num'), el('td', `${fmt(r.rc)}–${fmt(r.bc)}`, 'num'));
   }
   drawChart(rounds);
+  if (D.story) {
+    const sb2 = document.getElementById('story'); document.getElementById('storytitle').textContent = D.story.title || 'Söguágrip';
+    sb2.append(el('p', D.story.intro));
+    for (const d of D.story.days || []) sb2.append(el('h3', d.t), el('p', d.x));
+    if (D.story.outro) { const o = el('p', D.story.outro); o.style.fontWeight = '600'; sb2.append(o); }
+    document.getElementById('storybox').hidden = false;
+  }
   addEventListener('resize', () => drawChart(rounds));
 
   // players
@@ -216,7 +231,8 @@ function render(D) {
     r.counted = new Set(ks); r.top = ks.reduce((t, k) => t + r.u[k], 0);
   }
   const sh = document.getElementById('sfhead');
-  for (let n = 1; n <= maxR; n++) sh.append(el('th', (lab[n] || 'U' + n) + (EXC.has(n) ? '*' : ''), 'num'));
+  const ORD = D.stablefordOrder || [...Array(maxR).keys()].map((i) => i + 1);
+  for (const n of ORD) sh.append(el('th', (lab[n] || 'U' + n) + (EXC.has(n) ? '*' : ''), 'num'));
   sh.append(el('th', 'Heild', 'num'), el('th', COUNT + ' bestu', 'num'));
   const sfb = document.getElementById('sfrows');
   let srank = 0, sprev = null;
@@ -225,7 +241,7 @@ function render(D) {
     const tr = sfb.insertRow();
     const nm = el('td'); const dot = el('span', null, 'dot'); dot.style.background = p.team === 'Reds' ? RED : BLUE; nm.append(dot, document.createTextNode(p.name + (['', ' 🥇', ' 🥈', ' 🥉'][srank] || '')));
     tr.append(el('td', srank), nm, el('td', p.playhcp, 'num'));
-    for (let n = 1; n <= maxR; n++) { const c = el('td', p.u[n] ?? '–', 'num'); if (p.u[n] != null && !p.counted.has(n)) { c.style.color = 'var(--muted)'; c.style.textDecoration = 'line-through'; c.title = 'Telur ekki'; } tr.append(c); }
+    for (const n of ORD) { const c = el('td', p.u[n] ?? '–', 'num'); if (p.u[n] != null && !p.counted.has(n)) { c.style.color = 'var(--muted)'; c.style.textDecoration = 'line-through'; c.title = 'Telur ekki'; } tr.append(c); }
     const tc = el('td', p.top, 'num'); tc.style.fontWeight = '700';
     const ta = el('td', p.total, 'num'); ta.style.fontWeight = '600';
     tr.append(ta, tc);
